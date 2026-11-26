@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz Sinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e direto, para o dono do negócio se autoavaliar sem ajuda.
+   IDEA: um questionário em camadas, como os anéis do símbolo da Sinta.
+   PICTURE: o alvo de cinco anéis do logotipo; quanto mais perto do centro rosa, melhor.
+   COLOUR and TYPE: ameixa #2A1B3D, linho #FBF8F4, cores das camadas do símbolo; Outfit nos títulos e na marca, Inter nos textos.
+   LAYOUT: perguntas à esquerda, resultado fixo à direita; plano de ação ao final. */
+:root{color-scheme:light;--bg:#FBF8F4;--card:#F1ECE6;--card2:#FFFDFB;--ink:#2A1B3D;--soft:#5E4E70;--mute:#6B5A7E;--line:#E4DDD4;--pink:#EF6FBF;--violet:#7E52F2;--lilac:#B69CF6;--plum:#2A1B3D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 64px}
+/* marca */
+.brand{display:inline-flex;align-items:flex-end;font-family:Outfit,sans-serif;font-weight:600;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.brand .i{display:inline-flex;flex-direction:column;align-items:center}
+.brand .i svg{width:.36em;height:.36em;margin-bottom:-.06em}
+.sig{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-top:8px;font-weight:500}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{font-size:14px;color:var(--mute);margin-right:6px}
+.btn{min-height:44px;padding:0 18px;border-radius:40px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--card)}.btn.solid:hover{background:var(--violet);border-color:var(--violet);color:#FBF8F4}
+.btn.small{min-height:38px;padding:0 14px;font-size:14px}
+.btn.danger{border-color:#B3264F;color:#B3264F}
+.btn.light{border-color:#FBF8F4;color:#FBF8F4}.btn.light:hover{background:#3A2A52}
+/* acesso */
+.auth{width:min(460px,calc(100% - 32px));margin:9vh auto 0;background:var(--card);border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.auth .brand{font-size:52px}
+.auth p.lead{color:var(--soft)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.f input,.f textarea,.f select,textarea.note{min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-size:16px;font-weight:400;color:var(--ink)}
+.msg{font-size:14px;border-radius:12px;padding:10px 12px;background:#FDE7F3;color:#7A1D55}.msg.ok{background:#E9F4DC;color:#2F5212}
+.link{background:none;border:0;padding:0;color:var(--violet);font-weight:600;cursor:pointer;text-decoration:underline;font-size:14px;align-self:flex-start;min-height:32px}
+/* lista */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:32px 0 24px}
+.head p{color:var(--soft);margin-top:8px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ev{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ev .nm{font-family:Outfit,sans-serif;font-size:22px;font-weight:600;line-height:1.15}
+.ev .meta{font-size:13.5px;color:var(--mute)}
+.ev .sc{display:flex;align-items:baseline;gap:10px}.ev .sc b{font-family:Outfit,sans-serif;font-size:40px;line-height:1;font-weight:600}.ev .sc span{font-weight:600;color:var(--soft)}
+.ev .mini{display:flex;gap:4px;height:8px}.ev .mini i{flex:1;border-radius:4px;background:var(--line);position:relative;overflow:hidden}.ev .mini i u{position:absolute;inset:0 auto 0 0}
+.ev .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.empty{background:var(--card);border-radius:22px;padding:32px;color:var(--soft);text-align:center}
+/* matriz */
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 0}
+.status{font-size:14px;color:var(--mute);font-weight:500}
+.ro{font-size:14px;background:#EFE7FB;color:#4B2E8F;border-radius:12px;padding:10px 14px;margin-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;margin-top:28px;align-items:start}
+.intro{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.intro .lead{font-size:18px;color:var(--soft);max-width:64ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.how div{background:var(--card);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.how b{font-family:Outfit,sans-serif;font-size:28px;line-height:1;color:var(--pink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}.legend em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}.legend em u{text-decoration:none;font-weight:600;color:var(--ink)}
+.how span{font-size:14.5px;color:var(--soft)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.steps{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;margin-bottom:12px;border-bottom:1.5px solid var(--line)}
+.step{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:30px;background:var(--card);border:0;cursor:pointer;font-weight:600;font-size:14px}
+.step i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.step small{font-weight:500;color:var(--mute)}
+.step.done{background:color-mix(in srgb,var(--c) 28%,var(--bg))}
+.camada{border-radius:24px;background:var(--card);margin-bottom:28px;overflow:hidden;scroll-margin-top:72px;container-type:inline-size}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:24px;border-top:10px solid var(--c)}
+.chead .kicker{font-size:13px;font-weight:600;color:var(--mute)}
+.chead .def{color:var(--soft);margin-top:8px;max-width:62ch}
+.q{font-family:Outfit,sans-serif;font-size:19px;font-weight:500;line-height:1.35;margin-top:14px;padding-left:16px;border-left:4px solid var(--c)}
+.cscore{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cscore .n{font-family:Outfit,sans-serif;font-size:48px;font-weight:600;line-height:1}.cscore .l{font-size:14px;font-weight:600}.cscore .c{font-size:12.5px;color:var(--mute)}
+.asp{padding:22px 24px;border-top:1.5px solid var(--line);background:var(--card2);display:flex;flex-direction:column;gap:14px}
+.asp .num{font-size:13px;font-weight:600;color:var(--mute)}
+.asp .pq{color:var(--soft);margin-top:2px;max-width:70ch}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opt{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt .h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.opt .h b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);font-family:Outfit,sans-serif;font-size:15px;flex:none}
+.opt .e{font-size:13.5px;line-height:1.45;color:var(--soft)}
+.opt.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,var(--card2))}
+.opt.on .h b{background:var(--c);color:var(--plum)}
+.opt.on .e{color:var(--ink)}
+.opt:disabled{cursor:default}
+@container (max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}.opt{flex-direction:row;align-items:flex-start;gap:12px}.opt .h{width:120px;flex:none}}
+@container (max-width:460px){.opt{flex-direction:column;gap:6px}.opt .h{width:auto}}
+.grp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:18px 24px;background:color-mix(in srgb,var(--c) 22%,var(--card));border-top:1.5px solid var(--line)}
+.grp h3{font-size:21px}.grp p{font-size:14px;color:var(--soft);margin-top:2px}.grp .gs{font-family:Outfit,sans-serif;font-weight:600;font-size:22px}
+.grp label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;min-height:36px}.grp input{width:20px;height:20px;accent-color:var(--plum)}
+.asp.na{display:none}
+details.nt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);min-height:32px;display:flex;align-items:center}
+details.nt textarea{width:100%;margin-top:8px;resize:vertical}
+/* plano */
+.plano{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);margin-top:12px;scroll-margin-top:72px}
+.plano>p.lead{color:var(--soft);margin:10px 0 20px;max-width:66ch;font-size:17px}
+.plano h3{margin:24px 0 10px}
+.camsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.camsum div{background:var(--card2);border-radius:16px;padding:14px;border-left:6px solid var(--c)}
+.camsum b{font-family:Outfit,sans-serif;font-size:18px}.camsum span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+.rec{background:var(--card2);border-radius:16px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.rec .tg{grid-row:span 2;width:12px;border-radius:6px;background:var(--c)}
+.rec .t{font-weight:600}.rec .t small{font-weight:500;color:var(--mute)}
+.rec p{color:var(--soft);font-size:15px}
+.sub2{color:var(--soft);font-size:15px;margin:-4px 0 12px}
+.cta{margin-top:28px;background:var(--plum);color:#FBF8F4;border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.cta h3{margin:0;font-size:clamp(21px,2.4vw,26px);max-width:30ch}
+.btn.pinkb{background:var(--pink);border-color:var(--pink);color:var(--plum)}.btn.pinkb:hover{background:#FBF8F4;border-color:#FBF8F4}
+.strong small{color:var(--mute);font-weight:500}
+.strong{display:flex;flex-wrap:wrap;gap:8px}.strong span{background:var(--card2);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:500;border-left:5px solid var(--c)}
+/* resultado */
+aside.res{position:sticky;top:20px;background:var(--plum);color:#FBF8F4;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
+aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
+.big{display:flex;align-items:flex-end;gap:14px}
+.big .n{font-family:Outfit,sans-serif;font-size:clamp(60px,7vw,80px);font-weight:600;line-height:.9;letter-spacing:-.03em}
+.big .lab{font-family:Outfit,sans-serif;font-size:22px;font-weight:600;color:var(--pink)}.big .sub{font-size:13px;color:#CDBFE0}
+.fig{position:relative;height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:#CDBFE0;text-align:center;margin-top:-6px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:10px;border-radius:5px;background:#45345C;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:5px;transition:width .3s}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.alert{border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;background:#3A2A52}.alert b{color:var(--pink)}
+/* admin */
+.tbl{width:100%;border-collapse:collapse;background:var(--card2);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1.5px solid var(--line);font-size:15px;vertical-align:middle}
+.tbl th{background:var(--card);font-size:13px;color:var(--mute);font-weight:600}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+.pill.on{background:#E9F4DC;color:#2F5212}.pill.off{background:#FDE7F3;color:#7A1D55}.pill.adm{background:#EFE7FB;color:#4B2E8F}
+.sec{margin-top:40px}.sec h2{margin-bottom:6px}.sec>p{color:var(--soft);margin-bottom:16px;max-width:70ch}
+.scroll{overflow-x:auto}
+.demo{background:#EFE7FB;color:#4B2E8F;font-size:14px;text-align:center;padding:8px 16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.show{opacity:1}
+@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr)}aside.res{position:static;order:-1}}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.chead{grid-template-columns:minmax(0,1fr)}.cscore{align-items:flex-start;text-align:left}.bar{grid-template-columns:96px minmax(0,1fr) 30px}.tbl th,.tbl td{padding:10px;font-size:14px}.steps{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.nav,.bar2 .btn,.steps,.noprint,details.nt:not([open]),.demo{display:none!important}body{background:#fff}.grid{grid-template-columns:minmax(0,1fr)}aside.res{position:static;break-inside:avoid;order:-1}.asp,.rec{break-inside:avoid}.opt:not(.on){display:none}.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<template id="tBrand"><div><span class="brand" aria-label="Sinta">s<span class="i"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22" fill="none" stroke="#A9D27E" stroke-width="3.6"/><circle cx="25" cy="25" r="16.5" fill="none" stroke="#5CBED8" stroke-width="3.6"/><circle cx="25" cy="25" r="11.5" fill="none" stroke="#B69CF6" stroke-width="3.4"/><circle cx="25" cy="25" r="7.5" fill="none" stroke="#7E52F2" stroke-width="3"/><circle cx="25" cy="25" r="4.4" fill="#EF6FBF"/></svg><span>ı</span></span>nta</span><p class="sig">Design de Experiências</p></div></template>
+<div id="demoBar" class="demo" hidden>Modo demonstração: as respostas ficam só neste navegador.</div>
+
+<section id="vConfig" class="auth" hidden>
+  <div class="slot-brand"></div>
+  <h2>Como está a experiência do seu negócio?</h2>
+  <p class="lead" id="cfgTxt">Para usar com login, cole a Project URL e a chave anon do Supabase no arquivo <b>config.js</b> (passo a passo no LEIA-ME). Enquanto isso, você pode experimentar a matriz no modo demonstração.</p>
+  <button class="btn solid" id="bDemo" type="button">Avalie sua experiência</button>
+</section>
+
+<section id="vLogin" class="auth" hidden>
+  <div class="slot-brand"></div>
+  <h2>Como está a experiência do seu negócio?</h2>
+  <p class="lead">Entre com o e-mail e a senha que você recebeu da Sinta.</p>
+  <form id="fLogin" style="display:flex;flex-direction:column;gap:14px">
+    <label class="f">E-mail<input id="lEmail" type="email" autocomplete="email" required></label>
+    <label class="f">Senha<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <p id="lMsg" class="msg" hidden></p>
+    <button class="btn solid" type="submit">Entrar</button>
+  </form>
+  <button class="link" id="bForgot" type="button">Esqueci minha senha</button>
+  <p style="font-size:13px;color:var(--mute)">Ainda não tem acesso? Fale com a Sinta.</p>
+</section>
+
+<section id="vSenha" class="auth" hidden>
+  <div class="slot-brand"></div>
+  <h2 id="sTit">Crie sua senha</h2>
+  <p class="lead">Escolha uma senha com pelo menos 8 caracteres.</p>
+  <form id="fSenha" style="display:flex;flex-direction:column;gap:14px">
+    <label class="f">Nova senha<input id="sPass" type="password" minlength="8" autocomplete="new-password" required></label>
+    <label class="f">Repita a senha<input id="sPass2" type="password" minlength="8" autocomplete="new-password" required></label>
+    <p id="sMsg" class="msg" hidden></p>
+    <button class="btn solid" type="submit">Salvar senha</button>
+  </form>
+  <button class="link" id="sCancel" type="button" hidden>Voltar sem alterar</button>
+</section>
+
+<section id="vInativo" class="auth" hidden>
+  <div class="slot-brand"></div>
+  <h2>Acesso pausado</h2>
+  <p class="lead">Seu acesso à Matriz Sinta está pausado. Para reativar, fale com a Sinta.</p>
+  <button class="btn" data-act="sair" type="button">Sair</button>
+</section>
+
+<div id="vApp" class="wrap" hidden>
+  <header class="top">
+    <div class="slot-brand"></div>
+    <nav class="nav">
+      <span class="who" id="who"></span>
+      <button class="btn small" data-act="lista" type="button">Minhas avaliações</button>
+      <button class="btn small" data-act="admin" id="bAdmin" type="button" hidden>Painel</button>
+      <button class="btn small" data-act="senha" id="bSenha" type="button">Minha senha</button>
+      <button class="btn small" data-act="sair" type="button">Sair</button>
+    </nav>
+  </header>
+
+  <section id="pLista" hidden>
+    <div class="head">
+      <div><h1>Minhas avaliações</h1><p>Cada avaliação é um retrato da experiência do seu negócio nas cinco camadas. Ela fica salva e pode ser retomada quando você quiser. Refaça a cada alguns meses para acompanhar a evolução.</p></div>
+      <button class="btn solid" id="bNova" type="button">Nova avaliação</button>
+    </div>
+    <div class="cards" id="lista"></div>
+  </section>
+
+  <section id="pAdmin" hidden>
+    <div class="head">
+      <div><h1>Painel da Sinta</h1><p>Quem tem acesso, quem está ativo e todas as avaliações. Para liberar um cliente novo, crie o usuário no Supabase (Authentication &gt; Users &gt; Add user &gt; Create new user) com uma senha provisória.</p></div>
+      <button class="btn" id="bCsv" type="button">Exportar avaliações (.csv)</button>
+    </div>
+    <div class="sec"><h2>Clientes</h2><p>Pausar bloqueia o acesso na hora, sem apagar nada. Reativar devolve o acesso com todas as avaliações.</p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>E-mail</th><th>Situação</th><th class="num">Avaliações</th><th>Desde</th><th></th></tr></thead><tbody id="tPerfis"></tbody></table></div></div>
+    <div class="sec"><h2>Todas as avaliações</h2><p>Avaliações de clientes abrem só para leitura.</p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Negócio</th><th>Cliente</th><th class="num">Nota</th><th>Nível</th><th>Atualizada</th><th></th></tr></thead><tbody id="tAvs"></tbody></table></div></div>
+  </section>
+
+  <section id="pMatriz" hidden>
+    <div class="bar2">
+      <button class="btn small" data-act="voltar" type="button">← Voltar</button>
+      <span class="status" id="status" role="status"></span>
+      <button class="btn small solid" id="bPrint" type="button">Imprimir / PDF</button>
+    </div>
+    <p class="ro" id="roNote" hidden>Você está vendo a avaliação de um cliente, só para leitura.</p>
+    <div class="grid">
+      <main>
+        <section class="intro">
+          <h1>Como está a experiência do seu negócio?</h1>
+          <p class="lead">Descubra como o seu cliente vive a experiência do seu negócio em cinco camadas: Ambiente, Produto, Processos, Pessoas e Comunicação. São 21 perguntas e leva de 15 a 20 minutos.</p>
+        </section>
+        <div class="how">
+          <div><b>1</b><span>Em cada pergunta, leia as cinco descrições e escolha a que mais se parece com o seu negócio hoje.</span></div>
+          <div><b>2</b><span>Cada descrição vale uma nota. Quanto maior, melhor a experiência. Na dúvida entre duas, escolha a menor.<span class="legend"><em><u>1</u> Ausente</em><em><u>2</u> Frágil</em><em><u>3</u> Funcional</em><em><u>4</u> Cuidada</em><em><u>5</u> Memorável</em></span></span></div>
+          <div><b>3</b><span>No final, veja o seu resultado e como melhorar ainda mais a experiência do seu cliente.</span></div>
+        </div>
+        <section class="info" aria-label="Dados do negócio">
+          <label class="f">Nome do negócio<input data-k="negocio" placeholder="Ex.: Café da Esquina"></label>
+          <label class="f">Ramo<input data-k="segmento" placeholder="Ex.: cafeteria, clínica, loja"></label>
+          <label class="f">Data<input data-k="data" type="date"></label>
+        </section>
+        <nav class="steps" id="steps" aria-label="Camadas"></nav>
+        <div id="camadas"></div>
+        <section class="plano" id="plano" aria-labelledby="hPlano">
+          <h2 id="hPlano">Veja aqui seu resultado e como tornar a experiência do seu cliente ainda melhor!</h2>
+          <div id="planoBody"></div>
+        </section>
+      </main>
+      <aside class="res" aria-label="Resultado">
+        <p class="kick" id="rNeg">A experiência do seu negócio é</p>
+        <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL">Sem respostas</p><p class="sub" id="rC"></p></div></div>
+        <div class="fig"><svg id="alvo" role="img" aria-label="Gráfico em alvo das cinco camadas"></svg></div>
+        <p class="cap">Quanto mais perto do centro, melhor a experiência.</p>
+        <div class="bars" id="bars"></div>
+        <div id="alerts" style="display:flex;flex-direction:column;gap:10px"></div>
+        <button class="btn light noprint" id="bPlano" type="button">Ver como melhorar ↓</button>
+      </aside>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+// Número do WhatsApp da Sinta para o botão de diagnóstico: código do país + DDD + número, só dígitos (ex.: 5511999999999)
+const WHATSAPP=String((window.SINTA_CONFIG||{}).whatsapp||'5553981131892').replace(/\D/g,'');
+const LV=[
+ {n:1,nome:'Ausente',d:'Não existe ou atrapalha o cliente.'},
+ {n:2,nome:'Frágil',d:'Existe, mas falha com frequência.'},
+ {n:3,nome:'Funcional',d:'Funciona, mas passa despercebido.'},
+ {n:4,nome:'Cuidada',d:'Pensado com intenção; o cliente percebe o cuidado.'},
+ {n:5,nome:'Memorável',d:'Marcante; o cliente lembra e conta para alguém.'}];
+const C=[
+ {id:'amb',nome:'Ambiente',cor:'#A9D27E',
+  def:'O lugar onde o seu cliente vive a experiência. Ele tem duas partes: o espaço físico (loja, consultório, escritório, ateliê) e o espaço digital (site, Instagram, WhatsApp, loja virtual).',
+  q:'O que os seus espaços dizem sobre o seu negócio antes de alguém falar qualquer coisa?',
+  grupos:{fisico:{nome:'Ambiente físico',d:'Loja, consultório, escritório, ateliê: o lugar onde o cliente vai até você.',na:'Meu negócio não tem espaço físico para clientes'},
+          digital:{nome:'Ambiente digital',d:'Site, Instagram, WhatsApp, loja virtual: onde o cliente encontra e fala com você pela tela.',na:'Meu negócio não tem presença digital'}},
+  a:[
+   {g:'fisico',t:'Organização e circulação',p:'No seu espaço físico, o cliente encontra o que procura e se movimenta com facilidade?',
+    ex:['O cliente se perde, não encontra preços ou produtos e precisa perguntar tudo.',
+        'Algumas áreas são confusas; faltam placas, preços ou caminhos claros.',
+        'Dá para se orientar, mas o percurso não foi pensado com cuidado.',
+        'Tudo está sinalizado e organizado; o cliente circula sem esforço.',
+        'O percurso conduz o cliente, com acessibilidade e destaques nos lugares certos.'],
+    r:['Faça o caminho do cliente, da porta até o pagamento, e anote onde ele hesita. Comece pelos pontos onde mais perguntam "onde fica?" ou "quanto custa?": sinalize preços, organize por categorias e libere a circulação.',
+       'Escolha um ponto de atenção (vitrine, balcão ou recepção) e organize-o para destacar o que mais importa para o cliente naquele momento.']},
+   {g:'fisico',t:'Aparência e identidade visual',p:'No seu espaço, cores, materiais, decoração e iluminação contam a mesma história da sua marca?',
+    ex:['Não há um estilo; cada coisa tem uma cara e o espaço parece improvisado.',
+        'Existe uma ideia de estilo, mas ela se perde em cartazes, móveis ou objetos.',
+        'O espaço é agradável, mas poderia ser de qualquer negócio do mesmo ramo.',
+        'Cores, materiais e decoração combinam entre si e lembram a sua marca.',
+        'O espaço é tão próprio que o cliente reconhece o seu negócio mesmo sem ver o nome.'],
+    r:['Escolha de 3 a 5 palavras que descrevem como você quer ser percebido e retire do espaço o que contradiz essas palavras: cartazes improvisados, objetos sem função, móveis que não combinam.',
+       'Escolha um elemento que torne o seu espaço reconhecível (uma cor, um material, um objeto marcante) e repita-o com consistência.']},
+   {g:'fisico',t:'Sensações do ambiente',p:'No seu espaço, som, cheiro, luz, temperatura, limpeza e segurança deixam o cliente confortável?',
+    ex:['Há incômodos claros: barulho, calor ou frio, cheiro ruim, sujeira ou insegurança.',
+        'O ambiente é aceitável, mas algum incômodo aparece com frequência.',
+        'Nada incomoda, mas nada foi pensado de propósito.',
+        'Luz, som, temperatura e cheiro foram escolhidos para deixar o cliente à vontade.',
+        'O ambiente dá vontade de ficar, e o cliente lembra da sensação depois.'],
+    r:['Passe 15 minutos no seu espaço como se fosse cliente, em horários diferentes, e anote o que incomoda (barulho, temperatura, cheiro, luz, limpeza). Resolva primeiro o desconforto; o encanto vem depois.',
+       'Escolha de propósito um elemento sensorial que combine com a sua marca (uma trilha sonora, um aroma, o tipo de luz) e mantenha-o sempre igual.']},
+   {g:'digital',t:'Organização e navegação',p:'No seu site, Instagram ou WhatsApp, o cliente encontra rápido o que procura (produtos, preços, horários, como comprar)?',
+    ex:['O cliente não encontra informações básicas e precisa perguntar tudo por mensagem.',
+        'As informações existem, mas estão espalhadas, desatualizadas ou difíceis de achar.',
+        'Dá para achar o essencial, mas a navegação não foi pensada com cuidado.',
+        'Tudo está organizado: destaques, links e catálogo levam o cliente aonde ele quer.',
+        'A navegação conduz o cliente sem esforço, do primeiro clique até a compra ou o agendamento, inclusive no celular.'],
+    r:['Abra os seus canais no celular como se fosse um cliente novo e tente descobrir preço, horário e como comprar. Corrija tudo o que levou mais de três toques: bio, destaques, links e mensagem automática.',
+       'Escolha o caminho mais comum do cliente (por exemplo: Instagram, depois WhatsApp, depois pedido) e deixe cada passo com um botão ou link direto.']},
+   {g:'digital',t:'Aparência e identidade visual',p:'Nos seus canais digitais, fotos, cores, posts e páginas têm a cara da sua marca?',
+    ex:['Cada post tem um estilo; fotos escuras ou de baixa qualidade, sem identidade.',
+        'Há algum padrão, mas ele se perde com frequência.',
+        'O visual é bonito, mas parecido com o de muitos concorrentes.',
+        'Fotos, cores e textos combinam entre si e lembram a sua marca.',
+        'Quem vê um post ou a sua página reconhece a marca antes de ler o nome.'],
+    r:['Defina 2 ou 3 cores, uma fonte e um estilo de foto, e use só isso nos próximos posts. Arquive ou substitua as imagens antigas que mais destoam.',
+       'Crie modelos simples para os tipos de post que você mais usa (produto, aviso, depoimento) e mantenha o mesmo padrão em todos os canais.']},
+   {g:'digital',t:'Sensações no digital',p:'Os seus canais digitais são agradáveis de usar: rápidos, leves, seguros e confortáveis de ler?',
+    ex:['Páginas lentas, links quebrados, excesso de informação ou pouca segurança para pagar.',
+        'Funciona, mas há incômodos frequentes: demora, poluição visual, textos difíceis de ler.',
+        'Nada incomoda, mas não há nenhum cuidado especial.',
+        'É rápido, limpo e fácil de ler; o cliente se sente seguro para comprar ou agendar.',
+        'Usar os seus canais é prazeroso; tom, imagens e detalhes passam a mesma sensação do seu negócio.'],
+    r:['Teste os seus canais no celular, com uma internet comum: corrija links quebrados, tire o excesso de texto e mostre com clareza as formas de pagamento seguras.',
+       'Escolha um detalhe que traga a sensação da sua marca para o digital (o tom das respostas, um vídeo do espaço, a trilha dos stories) e mantenha-o sempre.']}]},
+ {id:'pro',nome:'Produto',cor:'#F6C760',
+  def:'O que você vende, seja um produto ou um serviço. É o motivo prático de o cliente procurar você.',
+  q:'Se tirássemos todo o resto, o que você vende ainda teria valor para o cliente?',
+  a:[
+   {t:'Entrega o que promete',p:'O seu produto ou serviço cumpre exatamente o que você promete ao cliente?',
+    ex:['Há reclamações frequentes; o cliente sente que recebeu menos do que esperava.',
+        'Na maioria das vezes cumpre, mas há falhas que se repetem.',
+        'Cumpre o prometido, sem surpresas, boas ou ruins.',
+        'Cumpre sempre, e o cliente percebe a qualidade.',
+        'Supera a promessa; os clientes elogiam a qualidade sem você pedir.'],
+    r:['Liste as três reclamações ou devoluções mais comuns e resolva a causa de cada uma antes de investir nas outras camadas: uma boa experiência não compensa um produto que falha.',
+       'Pergunte a cinco clientes recentes o que esperavam e o que receberam. Ajuste a promessa (no anúncio, na vitrine, no atendimento) para que ela seja sempre cumprida.']},
+   {t:'Importância para o cliente',p:'O que você vende resolve um problema real ou atende um desejo verdadeiro do seu cliente?',
+    ex:['Você não sabe bem por que as pessoas compram, ou vende algo que pouca gente procura.',
+        'Atende uma necessidade, mas de forma genérica, sem pensar em quem é o seu cliente.',
+        'Resolve o que o cliente precisa, do jeito esperado.',
+        'Foi pensado para o seu público e resolve bem o problema dele.',
+        'É exatamente o que o cliente procurava; ele sente que foi feito para ele.'],
+    r:['Pergunte aos seus melhores clientes: "por que você escolheu a gente?" e "o que faria você deixar de vir?". As respostas mostram o que realmente importa para eles.',
+       'Identifique o tipo de cliente que mais volta e ajuste o que você oferece (formatos, tamanhos, horários, pacotes) para atendê-lo melhor.']},
+   {t:'Diferencial',p:'Existe algo no que você vende que o torna diferente dos concorrentes?',
+    ex:['O cliente escolhe você só pelo preço ou pela localização.',
+        'Você acredita ter um diferencial, mas o cliente não percebe.',
+        'Há um diferencial, mas ele é fácil de copiar ou pouco comunicado.',
+        'O diferencial é claro e o cliente sabe explicar por que escolhe você.',
+        'O diferencial é o motivo de o cliente indicar você; é difícil achar algo igual.'],
+    r:['Complete a frase "só aqui você encontra…" com algo verdadeiro. Se não conseguir, escolha um caminho (atendimento, especialidade, estilo ou praticidade) e comece a construir esse diferencial.',
+       'Deixe o diferencial visível: fale dele no atendimento, mostre-o no espaço e nas redes, e garanta que toda a equipe saiba explicá-lo.']},
+   {t:'Melhoria contínua',p:'Você melhora o que vende a partir do que os clientes dizem?',
+    ex:['O produto é o mesmo há muito tempo e você não sabe o que os clientes acham.',
+        'Você ouve críticas às vezes, mas raramente muda algo.',
+        'Faz melhorias de vez em quando, sem método.',
+        'Ouve os clientes com regularidade e usa isso para melhorar.',
+        'Os clientes percebem as melhorias e sentem que foram ouvidos.'],
+    r:['Crie um jeito simples de ouvir o cliente: uma pergunta no fim do atendimento ou uma mensagem alguns dias depois da compra. Anote as respostas sempre no mesmo lugar.',
+       'Uma vez por mês, revise as opiniões recebidas, escolha uma melhoria e conte aos clientes que ela veio de uma sugestão deles.']}]},
+ {id:'prc',nome:'Processos',cor:'#5CBED8',
+  def:'Como as coisas acontecem no seu negócio: agendar, esperar, pagar, receber, trocar. É onde nascem filas, esperas e dores de cabeça.',
+  q:'Em que momentos o seu cliente perde tempo, se confunde ou se irrita por causa de como as coisas funcionam?',
+  a:[
+   {t:'Facilidade',p:'Comprar, agendar ou ser atendido é simples, sem etapas desnecessárias?',
+    ex:['O cliente precisa repetir informações, preencher muita coisa ou esperar demais.',
+        'Funciona, mas tem etapas que só existem "porque sempre foi assim".',
+        'É razoavelmente simples, mas poderia ser mais rápido.',
+        'São poucas etapas, claras; o cliente resolve tudo sem esforço.',
+        'É tão fácil que o cliente comenta; cada etapa foi pensada para ele.'],
+    r:['Desenhe passo a passo o que o cliente faz para comprar ou ser atendido. Corte toda etapa que não ajuda o cliente: cadastros repetidos, formulários longos, esperas sem motivo.',
+       'Escolha a etapa com mais espera ou dúvida e teste uma versão mais simples por duas semanas.']},
+   {t:'Passagem entre canais',p:'O cliente começa num canal e continua em outro sem recomeçar do zero? (Ex.: Instagram, depois WhatsApp, depois a loja.)',
+    ex:['Cada canal funciona sozinho; o cliente precisa explicar tudo de novo a cada contato.',
+        'Alguns canais conversam, mas informações se perdem no caminho.',
+        'Funciona, mas depende de alguém lembrar de passar a informação adiante.',
+        'As informações acompanham o cliente entre os canais quase sempre.',
+        'Em qualquer canal, o cliente sente que fala com o mesmo negócio, que já o conhece.'],
+    r:['Liste os canais pelos quais os clientes falam com você e guarde o histórico de cada cliente num lugar só (uma planilha ou ferramenta simples) que toda a equipe consulte.',
+       'Deixe preços, prazos e horários iguais em todos os canais e combine quem dá continuidade a cada conversa.']},
+   {t:'Quando algo dá errado',p:'Quando acontece um erro, atraso ou reclamação, existe um jeito combinado de resolver?',
+    ex:['Não há nada combinado; cada problema é resolvido no improviso, ou não é resolvido.',
+        'Os problemas são resolvidos, mas com demora ou depois de muita insistência.',
+        'Há uma solução padrão, mas ela é fria e burocrática.',
+        'Todos sabem o que fazer e resolvem rápido e com cuidado.',
+        'O cliente sai do problema mais fiel do que entrou; a solução vira motivo de elogio.'],
+    r:['Liste os cinco problemas mais comuns (atraso, erro no pedido, defeito…) e combine, para cada um, quem resolve, em quanto tempo e o que oferecer ao cliente.',
+       'Dê autonomia para resolver na hora os problemas pequenos (até um valor ou gesto combinado) e acompanhe cada caso até o fim, com uma mensagem depois.']}]},
+ {id:'pes',nome:'Pessoas',cor:'#EF6FBF',
+  def:'Quem atende e quem é atendido: você, sua equipe e seus clientes. É a camada que mais pode salvar ou estragar uma experiência.',
+  q:'O seu cliente se sente visto como pessoa ou tratado como mais um?',
+  a:[
+   {t:'Preparo da equipe',p:'Quem atende (você ou sua equipe) sabe por que cada etapa existe, e não só o que fazer?',
+    ex:['Não há preparo; cada um atende do seu jeito.',
+        'Há orientações sobre as tarefas, mas ninguém explica o porquê.',
+        'A equipe sabe o que fazer e entende um pouco o propósito.',
+        'A equipe entende como o cliente deve se sentir e participa das melhorias.',
+        'A equipe sente a experiência como sua e propõe melhorias por conta própria.'],
+    r:['Reúna a equipe por 30 minutos e explique como você quer que o cliente se sinta, e por quê. Escolham juntos uma etapa do atendimento para melhorar. Se você trabalha sozinho, escreva isso para si mesmo.',
+       'Crie um momento fixo (semanal ou mensal) para a equipe contar o que percebeu nos clientes e sugerir ajustes.']},
+   {t:'Liberdade para resolver',p:'Quem atende pode resolver problemas e adaptar o atendimento, dentro de regras claras?',
+    ex:['Tudo depende do dono; é preciso pedir permissão para qualquer coisa.',
+        'Há alguma liberdade, mas sem regras claras, o que gera insegurança.',
+        'A equipe resolve casos simples; o resto espera alguém decidir.',
+        'Há princípios claros, e a equipe resolve a maioria das situações na hora.',
+        'A equipe usa essa liberdade para surpreender o cliente, sempre dentro do jeito da marca.'],
+    r:['Escreva de 3 a 5 princípios simples de atendimento (por exemplo: "na dúvida, fique do lado do cliente") e defina até onde cada pessoa pode decidir sozinha.',
+       'Compartilhe com a equipe histórias reais de bons atendimentos, para mostrar como usar essa liberdade.']},
+   {t:'Clima interno',p:'O jeito como sua equipe é tratada combina com o jeito como você quer que o cliente seja tratado?',
+    ex:['O clima é tenso ou desmotivado, e isso aparece no atendimento.',
+        'O clima oscila; depende do dia e de quem está trabalhando.',
+        'O clima é bom, mas ninguém pensa nele como parte da experiência do cliente.',
+        'Há cuidado com a equipe, e isso aparece no atendimento.',
+        'A equipe vive internamente o mesmo cuidado que oferece aos clientes, e dá para sentir.'],
+    r:['Pergunte à equipe o que mais atrapalha o trabalho no dia a dia e resolva uma dessas coisas este mês. Cuidar de quem atende é cuidar de quem é atendido.',
+       'Pratique dentro de casa o que você promete ao cliente: reconhecimento, escuta e combinados claros.']},
+   {t:'Atendimento personalizado',p:'Você ou sua equipe reconhecem cada cliente e adaptam o atendimento a quem está do outro lado?',
+    ex:['Todos são atendidos igual; ninguém lembra de quem já veio.',
+        'Clientes frequentes às vezes são reconhecidos, mas nada fica registrado.',
+        'Os clientes conhecidos são chamados pelo nome, mas o atendimento é igual para todos.',
+        'Quem atende escuta, lembra preferências e adapta o atendimento.',
+        'O cliente se sente lembrado e especial; o atendimento parece feito sob medida.'],
+    r:['Comece a anotar o nome e uma preferência de cada cliente (numa planilha ou no próprio WhatsApp) e use essa informação no próximo contato.',
+       'No início de cada atendimento, faça uma pergunta aberta sobre o que o cliente precisa hoje e adapte a conversa à resposta.']}]},
+ {id:'com',nome:'Comunicação',cor:'#7E52F2',
+  def:'Tudo o que o seu negócio diz, em qualquer canal: placas, redes sociais, site, mensagens, cardápios, recibos.',
+  q:'Que história o seu cliente vai contar para alguém depois de conhecer o seu negócio?',
+  a:[
+   {t:'Clareza',p:'O cliente entende o que esperar em cada etapa (preços, prazos, como funciona) sem precisar perguntar?',
+    ex:['O cliente vive perguntando preços, prazos e como as coisas funcionam.',
+        'Algumas informações existem, mas estão escondidas ou desatualizadas.',
+        'As informações principais estão disponíveis, mas não em todos os canais.',
+        'Preços, prazos e etapas estão claros e fáceis de achar.',
+        'O cliente sabe o que vai acontecer em cada momento e se sente seguro do começo ao fim.'],
+    r:['Liste as cinco perguntas que você mais recebe e coloque as respostas onde o cliente procura: na vitrine, no balcão, no perfil do Instagram, na mensagem automática do WhatsApp.',
+       'Avise o cliente sobre o próximo passo em cada etapa. Por exemplo: "seu pedido fica pronto em 2 dias; avisamos por mensagem".']},
+   {t:'Mesma voz em todos os canais',p:'O seu jeito de falar, suas cores e sua história são os mesmos no espaço físico, nas redes e nas mensagens?',
+    ex:['Cada canal parece de um negócio diferente.',
+        'Há alguma semelhança, mas o tom e o visual mudam bastante.',
+        'É parecido na maior parte, com algumas diferenças.',
+        'Tom, visual e mensagens combinam em todos os canais.',
+        'Qualquer contato com a sua marca é reconhecível na hora, em qualquer canal.'],
+    r:['Escreva numa página como a sua marca fala (palavras que usa e que evita, tom, cores) e revise com ela o perfil, as placas e as mensagens padrão.',
+       'Todo mês, revise um canal diferente e ajuste o que estiver fora do tom.']},
+   {t:'História da marca',p:'Existe uma história ou propósito que dá sentido ao seu negócio e aparece para o cliente?',
+    ex:['Não há uma história; o negócio se apresenta só pelo que vende.',
+        'Você tem uma história, mas ela não aparece para o cliente.',
+        'A história aparece em algum lugar (como o site), mas não no dia a dia.',
+        'A história aparece em vários momentos e o cliente a conhece.',
+        'O cliente conta a sua história para outras pessoas; ela é parte do motivo de indicar você.'],
+    r:['Escreva em três frases por que o seu negócio existe e o que você quer que as pessoas sintam. Escolha um lugar visível para contar essa história.',
+       'Leve a história para dentro da experiência: na embalagem, no cardápio, na conversa com o cliente.']},
+   {t:'Mensagens próximas',p:'Suas mensagens (WhatsApp, e-mail, redes) soam humanas e reconhecem quem está do outro lado?',
+    ex:['As mensagens são genéricas, automáticas ou frias.',
+        'Algumas são personalizadas, mas a maioria parece copiada e colada.',
+        'As mensagens são educadas, mas iguais para todos.',
+        'As mensagens usam o nome e o contexto de cada cliente.',
+        'Cada mensagem parece escrita para aquela pessoa; o cliente sente proximidade real.'],
+    r:['Revise as mensagens que você mais envia (boas-vindas, confirmação, pós-venda) e reescreva com um tom humano, usando o nome do cliente e algo do contexto dele.',
+       'Crie uma mensagem pós-atendimento que retome algo específico da conversa com o cliente.']}]}];
+const CAM_MSG=[
+ [2.5,'Esta camada pode estar quebrando a experiência inteira. Comece por ela.'],
+ [3.5,'Funciona, mas não marca. Há espaço para o cliente perceber mais cuidado.'],
+ [4.5,'Bem cuidada. Mantenha a consistência e ajuste os detalhes.'],
+ [9,'É um ponto forte. Use-a como referência para as outras camadas.']];
+const FINAL_MSG=[
+ 'A experiência ainda acontece por acaso. Pequenos ajustes nas camadas mais fracas já mudam muito a percepção dos seus clientes.',
+ 'A experiência tem pontos frágeis que aparecem com frequência. Priorize os itens do plano de ação, um de cada vez.',
+ 'A experiência funciona, mas ainda não é lembrada. O próximo passo é dar intenção aos detalhes.',
+ 'A experiência é cuidada e os clientes percebem. Agora é ganhar consistência em todas as camadas.',
+ 'A experiência é memorável. Continue ouvindo os clientes para manter esse nível.'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const lvOf=v=>v?LV[Math.min(4,Math.max(0,Math.round(v)-1))]:null;
+const fmt=v=>v?Number(v).toFixed(1).replace('.',','):'–';
+const dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)};
+const blank=()=>({info:{},s:{},n:{},na:{}});
+const brand=$('tBrand').innerHTML;document.querySelectorAll('.slot-brand').forEach(e=>e.innerHTML=brand);
+const views=['vConfig','vLogin','vSenha','vInativo','vApp'];
+const show=v=>views.forEach(x=>$(x).hidden=x!==v);
+const pages=['pLista','pAdmin','pMatriz'];
+const page=p=>{show('vApp');pages.forEach(x=>$(x).hidden=x!==p);window.scrollTo(0,0)};
+const isNA=(S,c,a)=>!!(a.g&&S.na?.[c.id+':'+a.g]);
+const totalOf=S=>C.reduce((s,c)=>s+c.a.filter(a=>!isNA(S,c,a)).length,0);
+const doneOf=S=>C.reduce((s,c)=>s+c.a.filter((a,i)=>!isNA(S,c,a)&&S.s?.[c.id]?.[i]).length,0);
+function scoreOf(S){const avgs=C.map(c=>{const o=S.s?.[c.id]||{};const v=c.a.map((a,i)=>isNA(S,c,a)?0:o[i]).filter(Boolean);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0});
+ const r=avgs.filter(Boolean);return{avgs,g:r.length?r.reduce((a,b)=>a+b,0)/r.length:0}}
+
+// ---------- Modo demonstração (dados só neste navegador) ----------
+function localClient(){
+ const KEY='sinta-demo-v2';const U={id:'demo',email:'demonstração'};
+ let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!db||!db.perfis)db={perfis:[{id:'demo',email:'demonstração',ativo:true,admin:true,criado_em:new Date().toISOString()}],avaliacoes:[]};
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+ class Q{constructor(t){this.t=t;this.f=[];this.op='select';this.one=false}
+  select(){return this}eq(k,v){this.f.push([k,v]);return this}order(){return this}
+  maybeSingle(){this.one=true;return this}single(){this.one=true;return this}
+  insert(v){this.op='insert';this.v=v;return this}update(v){this.op='update';this.v=v;return this}delete(){this.op='delete';return this}
+  then(res,rej){const m=r=>this.f.every(([k,v])=>r[k]===v);let out=null;const now=new Date().toISOString();
+   if(this.op==='insert'){const r=Object.assign({id:'d'+Date.now().toString(36),user_id:U.id,criado_em:now,atualizado_em:now},this.v);db[this.t].unshift(r);out=r}
+   else if(this.op==='update')db[this.t].filter(m).forEach(r=>Object.assign(r,this.v,{atualizado_em:now}));
+   else if(this.op==='delete')db[this.t]=db[this.t].filter(r=>!m(r));
+   else{const f=db[this.t].filter(m);out=this.one?(f[0]||null):f}
+   if(this.op!=='select')persist();
+   return Promise.resolve({data:JSON.parse(JSON.stringify(out)),error:null}).then(res,rej)}}
+ return{demo:true,auth:{getSession:async()=>({data:{session:{user:U}}}),onAuthStateChange(){},signInWithPassword:async()=>({error:null}),signOut:async()=>{},updateUser:async()=>({error:null})},from:t=>new Q(t)};
+}
+
+// ---------- Conexão ----------
+const CFG=window.SINTA_CONFIG||{};
+const hasCfg=CFG.url&&CFG.key&&!/COLE_AQUI/.test(CFG.url+CFG.key)&&window.supabase;
+const hashType=(new URLSearchParams(location.hash.slice(1))).get('type');
+let sb=null,ME=null,PERFIL=null,CUR=null,S=blank(),RO=false,saveT=null,dirty=false;
+
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){show('vLogin');return}
+ ME=session.user;
+ if(hashType==='invite'||hashType==='recovery'){history.replaceState(null,'',location.pathname);show('vSenha');return}
+ const {data,error}=await sb.from('perfis').select('*').eq('id',ME.id).maybeSingle();
+ PERFIL=data;
+ if(error||!data||!data.ativo){show('vInativo');return}
+ $('who').textContent=ME.email;$('bAdmin').hidden=!data.admin;$('bSenha').hidden=!!sb.demo;
+ openLista();
+}
+function start(client){sb=client;$('demoBar').hidden=!sb.demo;sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('vSenha')});boot()}
+$('bDemo').onclick=()=>start(localClient());
+
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();const m=$('lMsg');m.hidden=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+ if(error){m.className='msg';m.textContent='E-mail ou senha incorretos.';m.hidden=false;return}
+ boot()});
+$('bForgot').onclick=()=>{const m=$('lMsg');m.className='msg ok';m.textContent='Fale com a Sinta pelo WhatsApp ou e-mail: ela cria uma senha provisória para você entrar e trocar.';m.hidden=false};
+$('fSenha').addEventListener('submit',async e=>{e.preventDefault();const m=$('sMsg');m.hidden=true;
+ if($('sPass').value!==$('sPass2').value){m.textContent='As senhas não são iguais.';m.hidden=false;return}
+ const {error}=await sb.auth.updateUser({password:$('sPass').value});
+ if(error){m.textContent='Não foi possível salvar a senha. Tente de novo.';m.hidden=false;return}
+ toast('Senha salva');$('fSenha').reset();boot()});
+$('sCancel').onclick=()=>{$('fSenha').reset();boot()};
+
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
+ if(act==='sair'){await flush();await sb.auth.signOut();if(sb.demo){show('vConfig');$('demoBar').hidden=true}else show('vLogin')}
+ if(act==='lista'){await flush();openLista()}
+ if(act==='admin'){await flush();openAdmin()}
+ if(act==='senha'){await flush();$('sTit').textContent='Trocar senha';$('sCancel').hidden=false;$('sMsg').hidden=true;show('vSenha')}
+ if(act==='voltar'){await flush();RO&&PERFIL?.admin?openAdmin():openLista()}});
+
+// ---------- Lista ----------
+async function openLista(){page('pLista');const box=$('lista');box.innerHTML='<p class="empty">Carregando…</p>';
+ const {data,error}=await sb.from('avaliacoes').select('id,negocio,nota_final,dados,atualizado_em').eq('user_id',ME.id).order('atualizado_em',{ascending:false});
+ if(error){box.innerHTML='<p class="empty">Não foi possível carregar. Recarregue a página.</p>';return}
+ if(!data.length){box.innerHTML='<p class="empty">Nenhuma avaliação ainda. Clique em “Nova avaliação” para começar.</p>';return}
+ box.innerHTML=data.map(r=>{const d=r.dados||{};const {avgs,g}=scoreOf(d);const n=doneOf(d),T=totalOf(d);
+  return `<article class="ev"><p class="nm">${esc(r.negocio||'Sem nome')}</p><p class="meta">Atualizada em ${esc(dt(r.atualizado_em))} · ${n} de ${T} respostas</p>
+  <p class="sc"><b>${fmt(g)}</b><span>${g?esc(lvOf(g).nome):'Em andamento'}</span></p>
+  <p class="mini">${C.map((c,i)=>`<i title="${c.nome}"><u style="width:${avgs[i]*20}%;background:${c.cor}"></u></i>`).join('')}</p>
+  <p class="row"><button class="btn small solid" data-open="${esc(r.id)}" type="button">${n<T?'Continuar':'Abrir'}</button><button class="btn small danger" data-del="${esc(r.id)}" type="button">Excluir</button></p></article>`}).join('')}
+$('lista').addEventListener('click',async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+ if(o)openMatriz(o.dataset.open);
+ if(d){if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='Confirmar exclusão';setTimeout(()=>{d.dataset.arm='';d.textContent='Excluir'},3000);return}
+  const {error}=await sb.from('avaliacoes').delete().eq('id',d.dataset.del);toast(error?'Não foi possível excluir':'Avaliação excluída');openLista()}});
+$('bNova').onclick=async()=>{const dados=blank();dados.info.data=new Date().toISOString().slice(0,10);
+ const {data,error}=await sb.from('avaliacoes').insert({negocio:null,dados}).select('id').single();
+ if(error){toast('Não foi possível criar a avaliação');return}openMatriz(data.id)};
+
+// ---------- Matriz ----------
+$('steps').innerHTML=C.map(c=>`<button class="step" style="--c:${c.cor}" data-go="${c.id}" type="button"><i></i>${c.nome} <small id="st-${c.id}"></small></button>`).join('');
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('cam-'+b.dataset.go).scrollIntoView({behavior:'smooth'})});
+$('camadas').innerHTML=C.map((c,ci)=>`
+<section class="camada" id="cam-${c.id}" style="--c:${c.cor}" aria-labelledby="h-${c.id}">
+ <div class="chead"><div><p class="kicker">Camada ${ci+1} de 5</p><h2 id="h-${c.id}">${c.nome}</h2><p class="def">${c.def}</p><p class="q">${c.q}</p></div>
+  <div class="cscore"><span class="n" id="cn-${c.id}">–</span><span class="l" id="cl-${c.id}">Sem nota</span><span class="c" id="cc-${c.id}"></span></div></div>
+ ${c.a.map((a,ai)=>`${a.g&&(ai===0||c.a[ai-1].g!==a.g)?`<div class="grp"><div><h3>${c.grupos[a.g].nome} <span class="gs" id="gs-${c.id}-${a.g}"></span></h3><p>${c.grupos[a.g].d}</p></div><label><input type="checkbox" data-na="${c.id}:${a.g}">${c.grupos[a.g].na}</label></div>`:''}<div class="asp" data-g="${a.g?c.id+':'+a.g:''}">
+  <div><p class="num">${ci+1}.${ai+1}</p><h3>${a.t}</h3><p class="pq">${a.p}</p></div>
+  <div class="opts" role="radiogroup" aria-label="${a.t}">${a.ex.map((x,k)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-c="${c.id}" data-a="${ai}" data-v="${k+1}"><span class="h"><b>${k+1}</b>${LV[k].nome}</span><span class="e">${x}</span></button>`).join('')}</div>
+  <details class="nt"><summary>Anotações (opcional)</summary><textarea class="note" data-nc="${c.id}" data-na="${ai}" rows="2" placeholder="Exemplos, ideias, o que você percebeu"></textarea></details>
+ </div>`).join('')}
+</section>`).join('');
+
+async function openMatriz(id){
+ const {data,error}=await sb.from('avaliacoes').select('*').eq('id',id).single();
+ if(error||!data){toast('Não foi possível abrir a avaliação');return}
+ CUR=data;S=Object.assign(blank(),data.dados||{});RO=data.user_id!==ME.id;
+ $('roNote').hidden=!RO;
+ document.querySelectorAll('#pMatriz input,#pMatriz textarea,#pMatriz .opt').forEach(el=>el.disabled=RO);
+ page('pMatriz');fill();setStatus(RO?'Somente leitura':'Salvo automaticamente');
+}
+function fill(){
+ document.querySelectorAll('[data-k]').forEach(el=>el.value=S.info[el.dataset.k]||'');
+ document.querySelectorAll('[data-na]').forEach(el=>el.checked=!!S.na[el.dataset.na]);
+ document.querySelectorAll('[data-nc]').forEach(el=>{const v=(S.n[el.dataset.nc]||{})[el.dataset.na]||'';el.value=v;el.closest('details').open=!!v});
+ render();
+}
+function render(){
+ const {avgs,g}=scoreOf(S);let tot=0;
+ C.forEach((c,i)=>{const o=S.s[c.id]||{};const act=c.a.map((a,k)=>!isNA(S,c,a));const len=act.filter(Boolean).length;const n=c.a.filter((a,k)=>act[k]&&o[k]).length;tot+=n;
+  $('cn-'+c.id).textContent=fmt(avgs[i]);$('cl-'+c.id).textContent=avgs[i]?lvOf(avgs[i]).nome:'Sem nota';$('cc-'+c.id).textContent=`${n} de ${len} respondidas`;
+  $('st-'+c.id).textContent=`${n}/${len}`;$('st-'+c.id).parentElement.classList.toggle('done',len>0&&n===len);
+  if(c.grupos)Object.keys(c.grupos).forEach(g=>{const v=c.a.map((a,k)=>a.g===g&&act[k]?o[k]:0).filter(Boolean);$(`gs-${c.id}-${g}`).textContent=S.na[c.id+':'+g]?'· não se aplica':v.length?'· '+fmt(v.reduce((x,y)=>x+y,0)/v.length):''});
+  document.querySelectorAll(`#cam-${c.id} .asp[data-g]`).forEach(el=>el.classList.toggle('na',!!(el.dataset.g&&S.na[el.dataset.g])));
+  c.a.forEach((_,ai)=>{const v=o[ai]||0;
+   document.querySelectorAll(`.opt[data-c="${c.id}"][data-a="${ai}"]`).forEach(b=>{const on=+b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})})});
+ const rated=avgs.filter(Boolean);
+ $('rN').textContent=fmt(g);$('rL').textContent=g?lvOf(g).nome:'Sem respostas';
+ const TOTAL=totalOf(S);$('rC').textContent=`${tot} de ${TOTAL} respostas`;
+  $('bars').innerHTML=C.map((c,i)=>`<div class="bar"><span>${c.nome}</span><span class="t"><i style="width:${avgs[i]*20}%;background:${c.cor}"></i></span><span class="v">${fmt(avgs[i])}</span></div>`).join('');
+ const al=[];const crit=C.filter((c,i)=>avgs[i]&&avgs[i]<2.5);
+ if(crit.length)al.push(`<p class="alert"><b>Atenção ${crit.length>1?'às camadas':'à camada'} ${crit.map(c=>c.nome).join(crit.length>2?', ':' e ').replace(/, ([^,]*)$/,' e $1')}.</b> Uma camada fraca pode estragar a experiência inteira, mesmo que a média pareça boa.</p>`);
+ if(rated.length>=2){const mx=Math.max(...rated),mn=Math.min(...rated);if(mx-mn>=2)al.push(`<p class="alert"><b>Camadas desalinhadas:</b> ${fmt(mx-mn)} pontos entre a mais forte e a mais fraca. O cliente sente essa diferença.</p>`)}
+ $('alerts').innerHTML=al.join('');
+ drawAlvo(avgs);renderPlano(avgs,g,tot,TOTAL);
+}
+function renderPlano(avgs,g,tot,TOTAL){
+ const box=$('planoBody');
+ if(!tot){box.innerHTML='<p class="lead" style="color:var(--soft);margin-top:10px">Responda às perguntas acima para ver o seu resultado e as recomendações.</p>';return}
+ const camMsg=v=>CAM_MSG.find(([t])=>v<t)[1];
+ const items=[];C.forEach((c,ci)=>c.a.forEach((a,ai)=>{const v=isNA(S,c,a)?0:S.s[c.id]?.[ai];if(v)items.push({c,a,v,cav:avgs[ci],cn:a.g?c.grupos[a.g].nome:c.nome})}));
+ const ord=(x,y)=>x.v-y.v||x.cav-y.cav;
+ const top=items.filter(x=>x.v>=4).sort((x,y)=>y.v-x.v);
+ const first=C.map(c=>items.filter(x=>x.c===c&&x.v<=3).sort(ord)[0]).filter(Boolean).sort(ord);
+ const rec=(x,k)=>`<div class="rec" style="--c:${x.c.cor}"><span class="tg"></span><p class="t">${x.a.t} <small>· ${x.cn} · nota ${x.v}</small></p><p>${x.a.r[k]}</p></div>`;
+ let h=`<p class="lead">${g?FINAL_MSG[lvOf(g).n-1]:''}${tot<TOTAL?` <b>Faltam ${TOTAL-tot} respostas para o resultado completo.</b>`:''}</p>`;
+ h+=`<h3>Como está cada camada</h3><div class="camsum">${C.map((c,i)=>`<div style="--c:${c.cor}"><b>${c.nome} · ${fmt(avgs[i])}</b><span>${avgs[i]?camMsg(avgs[i]):'Ainda sem respostas.'}</span></div>`).join('')}</div>`;
+ if(top.length)h+=`<h3>Seus pontos fortes</h3><p class="sub2">O que o seu negócio já faz bem: itens com nota 4 (Cuidada) ou 5 (Memorável).</p><div class="strong">${top.map(x=>`<span style="--c:${x.c.cor}">${x.a.t} <small>· ${x.cn} · ${x.v}</small></span>`).join('')}</div>`;
+ if(first.length)h+=`<h3>Comece por aqui</h3><p class="sub2">A oportunidade de melhoria mais importante em cada camada, de acordo com as suas respostas.</p>`+first.map(x=>rec(x,x.v<=2?0:1)).join('');
+ else h+=`<h3>Sem pontos críticos</h3><p style="color:var(--soft)">Nenhum item ficou com nota 3 ou menos. Continue ouvindo os clientes para manter o nível.</p>`;
+ const msg=`Olá! Fiz a autoavaliação da experiência do meu negócio${S.info.negocio?' '+S.info.negocio:''} e quero agendar o diagnóstico completo da Sinta.`;
+ h+=`<div class="cta"><h3>Quer saber como criar uma experiência que potencialize os resultados do seu negócio?</h3><a class="btn pinkb" id="bWpp" href="${WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg):'#'}" target="_blank" rel="noopener">Agende aqui seu diagnóstico completo</a></div>`;
+ box.innerHTML=h;
+}
+const svg=$('alvo');
+function drawAlvo(avgs){
+ const W=svg.clientWidth||330,H=svg.clientHeight||320,cx=W/2,cy=H/2,R=Math.max(70,Math.min((W/2-50)/.95-16,H/2-30));
+ const rad=s=>R*(1-(s-1)/4*0.82);
+ const ang=i=>-Math.PI/2+i*2*Math.PI/5;
+ const pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+ const ringCol=['#A9D27E','#5CBED8','#B69CF6','#7E52F2'];
+ let h='';
+ C.forEach((c,i)=>{const[x,y]=pt(i,R);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#4A3A62" stroke-width="1"/>`});
+ for(let l=1;l<=4;l++)h+=`<circle cx="${cx}" cy="${cy}" r="${rad(l)}" fill="none" stroke="${ringCol[l-1]}" stroke-width="${l===1?3:2.4}" opacity=".9"/>`;
+ h+=`<circle cx="${cx}" cy="${cy}" r="${rad(5)}" fill="#EF6FBF"/>`;
+ const la=-Math.PI/2+Math.PI/5;
+ for(let l=1;l<=5;l++){const r=l===5?0:rad(l)-(l===4?0:0);const x=cx+Math.cos(la)*(l===5?0:r),y=cy+Math.sin(la)*(l===5?0:r);
+  h+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="600" fill="${l===5?'#2A1B3D':'#CDBFE0'}" font-family="Inter,sans-serif" paint-order="stroke" stroke="${l===5?'none':'#2A1B3D'}" stroke-width="4">${l}</text>`}
+ const pts=C.map((c,i)=>avgs[i]?pt(i,rad(avgs[i])):null);
+ const ok=pts.filter(Boolean);
+ if(ok.length>=3)h+=`<polygon points="${ok.map(p=>p.join(',')).join(' ')}" fill="rgba(251,248,244,.16)" stroke="#FBF8F4" stroke-width="2" stroke-linejoin="round"/>`;
+ else if(ok.length===2)h+=`<line x1="${ok[0][0]}" y1="${ok[0][1]}" x2="${ok[1][0]}" y2="${ok[1][1]}" stroke="#FBF8F4" stroke-width="2"/>`;
+ C.forEach((c,i)=>{if(pts[i])h+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="7" fill="${c.cor}" stroke="#2A1B3D" stroke-width="2.5"/>`});
+ C.forEach((c,i)=>{const up=Math.sin(ang(i))<0.2;const[x,y]=pt(i,R+(up?16:14));const hw=c.nome.length*3.9;const xx=Math.min(W-hw-2,Math.max(hw+2,x));
+  h+=`<text x="${xx}" y="${y+(up?-2:14)}" text-anchor="middle" font-size="13" font-weight="600" fill="#FBF8F4" font-family="Inter,sans-serif" paint-order="stroke" stroke="#2A1B3D" stroke-width="5" stroke-linejoin="round">${c.nome}</text>`});
+ svg.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>{if(!$('pMatriz').hidden)drawAlvo(scoreOf(S).avgs)});ro.observe(svg);
+
+function setStatus(t){$('status').textContent=t}
+function queueSave(){if(RO||!CUR)return;dirty=true;setStatus('Salvando…');clearTimeout(saveT);saveT=setTimeout(flush,1000)}
+async function flush(){clearTimeout(saveT);if(!dirty||RO||!CUR)return;dirty=false;
+ const {g}=scoreOf(S);
+ const {error}=await sb.from('avaliacoes').update({negocio:S.info.negocio||null,nota_final:g?Math.round(g*10)/10:null,dados:S}).eq('id',CUR.id);
+ if(error){dirty=true;setStatus('Não foi possível salvar. Verifique a conexão.');return}
+ setStatus('Salvo automaticamente')}
+window.addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();e.returnValue=''}});
+
+$('camadas').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||RO)return;
+ const c=b.dataset.c,a=b.dataset.a,v=+b.dataset.v;S.s[c]=S.s[c]||{};S.s[c][a]=S.s[c][a]===v?0:v;render();queueSave()});
+$('pMatriz').addEventListener('input',e=>{const t=e.target;if(RO)return;
+ if(t.dataset.k)S.info[t.dataset.k]=t.value;
+ else if(t.dataset.na!==undefined&&t.type==='checkbox'){const [ci,g]=t.dataset.na.split(':');if(t.checked){S.na[t.dataset.na]=true;const c=C.find(x=>x.id===ci);c.a.forEach((a,k)=>{if(a.g===g&&S.s[ci])delete S.s[ci][k]})}else delete S.na[t.dataset.na]}
+ else if(t.dataset.nc){S.n[t.dataset.nc]=S.n[t.dataset.nc]||{};S.n[t.dataset.nc][t.dataset.na]=t.value}
+ else return;
+ render();queueSave()});
+$('bPrint').onclick=()=>{try{window.print()}catch(e){toast('Use o menu do navegador para imprimir')}};
+$('planoBody').addEventListener('click',e=>{const a=e.target.closest('#bWpp');if(a&&/^550{11}$/.test(WHATSAPP)){e.preventDefault();toast('Número do WhatsApp ainda não configurado')}});
+$('bPlano').onclick=()=>$('plano').scrollIntoView({behavior:'smooth'});
+
+// ---------- Painel ----------
+let ADM={perfis:[],avs:[]};
+async function openAdmin(){if(!PERFIL?.admin)return openLista();page('pAdmin');
+ $('tPerfis').innerHTML=$('tAvs').innerHTML='<tr><td colspan="6">Carregando…</td></tr>';
+ const [p,a]=await Promise.all([sb.from('perfis').select('*').order('criado_em',{ascending:false}),
+  sb.from('avaliacoes').select('id,user_id,negocio,nota_final,dados,atualizado_em').order('atualizado_em',{ascending:false})]);
+ if(p.error||a.error){$('tPerfis').innerHTML='<tr><td colspan="5">Não foi possível carregar. Confira se o script SQL foi executado.</td></tr>';$('tAvs').innerHTML='';return}
+ ADM={perfis:p.data,avs:a.data};const em=Object.fromEntries(p.data.map(x=>[x.id,x.email]));
+ const cnt={};a.data.forEach(r=>cnt[r.user_id]=(cnt[r.user_id]||0)+1);
+ $('tPerfis').innerHTML=p.data.map(x=>`<tr><td>${esc(x.email)} ${x.admin?'<span class="pill adm">Você</span>':''}</td>
+  <td>${x.ativo?'<span class="pill on">Ativo</span>':'<span class="pill off">Pausado</span>'}</td><td class="num">${cnt[x.id]||0}</td><td>${esc(dt(x.criado_em))}</td>
+  <td>${x.admin?'':`<button class="btn small" data-tog="${esc(x.id)}" data-on="${x.ativo?1:0}" type="button">${x.ativo?'Pausar acesso':'Reativar'}</button>`}</td></tr>`).join('')||'<tr><td colspan="5">Ninguém ainda.</td></tr>';
+ $('tAvs').innerHTML=a.data.map(r=>{const {g}=scoreOf(r.dados||{});return `<tr><td>${esc(r.negocio||'Sem nome')}</td><td>${esc(em[r.user_id]||'')}</td>
+  <td class="num">${fmt(g)}</td><td>${g?esc(lvOf(g).nome):'Em andamento'}</td><td>${esc(dt(r.atualizado_em))}</td>
+  <td><button class="btn small" data-aopen="${esc(r.id)}" type="button">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="6">Nenhuma avaliação ainda.</td></tr>';
+}
+$('pAdmin').addEventListener('click',async e=>{const t=e.target.closest('[data-tog]'),o=e.target.closest('[data-aopen]');
+ if(o)openMatriz(o.dataset.aopen);
+ if(t){const novo=t.dataset.on!=='1';const {error}=await sb.from('perfis').update({ativo:novo}).eq('id',t.dataset.tog);
+  toast(error?'Não foi possível alterar':novo?'Acesso reativado':'Acesso pausado');openAdmin()}});
+$('bCsv').onclick=()=>{const em=Object.fromEntries(ADM.perfis.map(x=>[x.id,x.email]));
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const num=v=>v?Number(v).toFixed(1).replace('.',','):'';
+ const asp=C.flatMap((c,ci)=>c.a.map((a,ai)=>({c,ai,label:`${ci+1}.${ai+1} ${a.t}${a.g?' ('+c.grupos[a.g].nome+')':''}`})));
+ const head=['Negócio','Ramo','Cliente','Data','Atualizada em',...C.map(c=>c.nome),'Nota final','Nível',...asp.map(x=>x.label)];
+ const rows=ADM.avs.map(r=>{const d=r.dados||{};const {avgs,g}=scoreOf(d);
+  return [d.info?.negocio||r.negocio,d.info?.segmento,em[r.user_id],d.info?.data,dt(r.atualizado_em),...avgs.map(num),num(g),g?lvOf(g).nome:'',...asp.map(x=>d.s?.[x.c.id]?.[x.ai]||'')].map(q).join(';')});
+ const csv='﻿'+[head.map(q).join(';'),...rows].join('\r\n');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='Matriz_Sinta_avaliacoes_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Planilha exportada')}catch(e){toast('Não foi possível exportar aqui')}};
+
+// ---------- Início ----------
+if(hasCfg)start(window.supabase.createClient(CFG.url,CFG.key));else show('vConfig');
+})();
+</script>
+</body>
+</html>
