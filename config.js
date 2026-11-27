@@ -4,6 +4,6 @@
 //   url: "Project URL"
 //   key: a chave "anon" / "publishable" (NUNCA use a chave "service_role" / "secret")
 window.SINTA_CONFIG = {
-  url: "https://zzbxowdomjetejsllqkt.supabase.co/rest/v1/",
+  url: "https://zzbxowdomjetejsllqkt.supabase.co",
   key: "sb_publishable_5cWJKZUzwD2CxeX-bxBmhA_zJP33Fc0"
 };
