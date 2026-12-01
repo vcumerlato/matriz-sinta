@@ -120,8 +120,20 @@ details.nt textarea{width:100%;margin-top:8px;resize:vertical}
 .btn.pinkb{background:var(--pink);border-color:var(--pink);color:var(--plum)}.btn.pinkb:hover{background:#FBF8F4;border-color:#FBF8F4}
 .strong small{color:var(--mute);font-weight:500}
 .strong{display:flex;flex-wrap:wrap;gap:8px}.strong span{background:var(--card2);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:500;border-left:5px solid var(--c)}
+.qwrap{max-width:1120px;margin:0 auto}
+.steps{justify-content:space-between;align-items:center}.stepl{display:flex;gap:8px;flex-wrap:wrap}.prog{font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.fim{background:var(--card);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-top:8px}
+.fimtxt{color:var(--soft);max-width:56ch}.fimtxt b{color:var(--ink)}
+.btn.big{min-height:60px;padding:12px 30px;font-size:18px;font-family:Outfit,sans-serif;line-height:1.25;max-width:640px;white-space:normal}
+.btn.pend{opacity:.55}
+.asp.miss{outline:3px solid var(--pink);outline-offset:-3px}
+.rhead{margin:28px 0 8px;display:flex;flex-direction:column;gap:10px}.rhead .lead{color:var(--soft);font-size:18px;max-width:66ch}.rmeta{font-size:14px;font-weight:600;color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;margin:20px 0 24px;align-items:start}
+.camsum.col{grid-template-columns:minmax(0,1fr)}
+#resBody h3:first-child{margin-top:0}
+@media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 /* resultado */
-aside.res{position:sticky;top:20px;background:var(--plum);color:#FBF8F4;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
+aside.res{background:var(--plum);color:#FBF8F4;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
 aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
 .big{display:flex;align-items:flex-end;gap:14px}
 .big .n{font-family:Outfit,sans-serif;font-size:clamp(60px,7vw,80px);font-weight:600;line-height:.9;letter-spacing:-.03em}
@@ -149,7 +161,7 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
 @media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.chead{grid-template-columns:minmax(0,1fr)}.cscore{align-items:flex-start;text-align:left}.bar{grid-template-columns:96px minmax(0,1fr) 30px}.tbl th,.tbl td{padding:10px;font-size:14px}.steps{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.nav,.bar2 .btn,.steps,.noprint,details.nt:not([open]),.demo{display:none!important}body{background:#fff}.grid{grid-template-columns:minmax(0,1fr)}aside.res{position:static;break-inside:avoid;order:-1}.asp,.rec{break-inside:avoid}.opt:not(.on){display:none}.opts{grid-template-columns:minmax(0,1fr)}}
+@media print{.nav,.bar2,.noprint,.demo,.cta .btn{display:none!important}body{background:#fff}.rgrid{grid-template-columns:minmax(0,1fr)}aside.res,.rec,.camsum div{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -232,42 +244,55 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
     <div class="bar2">
       <button class="btn small" data-act="voltar" type="button">← Voltar</button>
       <span class="status" id="status" role="status"></span>
-      <button class="btn small solid" id="bPrint" type="button">Imprimir / PDF</button>
     </div>
     <p class="ro" id="roNote" hidden>Você está vendo a avaliação de um cliente, só para leitura.</p>
-    <div class="grid">
-      <main>
-        <section class="intro">
-          <h1>Como está a experiência do seu negócio?</h1>
-          <p class="lead">Descubra como o seu cliente vive a experiência do seu negócio em cinco camadas: Ambiente, Produto, Processos, Pessoas e Comunicação. São 21 perguntas e leva de 15 a 20 minutos.</p>
-        </section>
-        <div class="how">
-          <div><b>1</b><span>Em cada pergunta, leia as cinco descrições e escolha a que mais se parece com o seu negócio hoje.</span></div>
-          <div><b>2</b><span>Cada descrição vale uma nota. Quanto maior, melhor a experiência. Na dúvida entre duas, escolha a menor.<span class="legend"><em><u>1</u> Tímida</em><em><u>2</u> Frágil</em><em><u>3</u> Funcional</em><em><u>4</u> Marcante</em><em><u>5</u> Memorável</em></span></span></div>
-          <div><b>3</b><span>No final, veja o seu resultado e como melhorar ainda mais a experiência do seu cliente.</span></div>
-        </div>
-        <section class="info" aria-label="Dados do negócio">
-          <label class="f">Nome do negócio<input data-k="negocio" placeholder="Ex.: Café da Esquina"></label>
-          <label class="f">Ramo<input data-k="segmento" placeholder="Ex.: cafeteria, clínica, loja"></label>
-          <label class="f">Data<input data-k="data" type="date"></label>
-        </section>
-        <nav class="steps" id="steps" aria-label="Camadas"></nav>
-        <div id="camadas"></div>
-        <section class="plano" id="plano" aria-labelledby="hPlano">
-          <h2 id="hPlano">Veja aqui seu resultado e como tornar a experiência do seu cliente ainda melhor!</h2>
-          <div id="planoBody"></div>
-        </section>
-      </main>
+    <main class="qwrap">
+      <section class="intro">
+        <h1>Como está a experiência do seu negócio?</h1>
+        <p class="lead">Descubra como o seu cliente vive a experiência do seu negócio em cinco camadas: Ambiente, Produto, Processos, Pessoas e Comunicação. São 21 perguntas e leva de 15 a 20 minutos.</p>
+      </section>
+      <div class="how">
+        <div><b>1</b><span>Em cada pergunta, leia as cinco descrições e escolha a que mais se parece com o seu negócio hoje.</span></div>
+        <div><b>2</b><span>Cada descrição vale uma nota. Quanto maior, melhor a experiência. Na dúvida entre duas, escolha a menor.<span class="legend"><em><u>1</u> Tímida</em><em><u>2</u> Frágil</em><em><u>3</u> Funcional</em><em><u>4</u> Marcante</em><em><u>5</u> Memorável</em></span></span></div>
+        <div><b>3</b><span>No final, veja o seu resultado e como melhorar ainda mais a experiência do seu cliente.</span></div>
+      </div>
+      <section class="info" aria-label="Dados do negócio">
+        <label class="f">Nome do negócio<input data-k="negocio" placeholder="Ex.: Café da Esquina"></label>
+        <label class="f">Ramo<input data-k="segmento" placeholder="Ex.: cafeteria, clínica, loja"></label>
+        <label class="f">Data<input data-k="data" type="date"></label>
+      </section>
+      <nav class="steps" aria-label="Camadas"><span id="steps" class="stepl"></span><span class="prog" id="prog"></span></nav>
+      <div id="camadas"></div>
+      <section class="fim">
+        <p class="fimtxt" id="fimTxt"></p>
+        <button class="btn solid big" id="bVer" type="button">Veja aqui seu resultado e como tornar a experiência do seu cliente ainda melhor!</button>
+      </section>
+    </main>
+  </section>
+
+  <section id="pResultado" hidden>
+    <div class="bar2">
+      <button class="btn small" data-act="respostas" id="bResp" type="button">← Voltar às respostas</button>
+      <button class="btn small solid" id="bPrint" type="button">Imprimir / PDF</button>
+    </div>
+    <p class="ro" id="roNote2" hidden>Você está vendo a avaliação de um cliente, só para leitura.</p>
+    <header class="rhead">
+      <p class="rmeta" id="resMeta"></p>
+      <h1>Veja aqui seu resultado e como tornar a experiência do seu cliente ainda melhor!</h1>
+      <p class="lead" id="resLead"></p>
+    </header>
+    <div class="rgrid">
       <aside class="res" aria-label="Resultado">
-        <p class="kick" id="rNeg">A experiência do seu negócio é</p>
-        <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL">Sem respostas</p><p class="sub" id="rC"></p></div></div>
+        <p class="kick">A experiência do seu negócio é</p>
+        <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL"></p><p class="sub" id="rC"></p></div></div>
         <div class="fig"><svg id="alvo" role="img" aria-label="Gráfico em alvo das cinco camadas"></svg></div>
         <p class="cap">Quanto mais perto do centro, melhor a experiência.</p>
         <div class="bars" id="bars"></div>
         <div id="alerts" style="display:flex;flex-direction:column;gap:10px"></div>
-        <button class="btn light noprint" id="bPlano" type="button">Ver como melhorar ↓</button>
       </aside>
+      <section class="plano"><h3 style="margin-top:0">Como está cada camada</h3><div class="camsum col" id="camsum"></div></section>
     </div>
+    <section class="plano" id="resBody"></section>
   </section>
 </div>
 <div id="toast" role="status"></div>
@@ -704,7 +729,7 @@ const blank=()=>({info:{},s:{},n:{},na:{}});
 const brand=$('tBrand').innerHTML;document.querySelectorAll('.slot-brand').forEach(e=>e.innerHTML=brand);
 const views=['vConfig','vLogin','vSenha','vInativo','vApp'];
 const show=v=>views.forEach(x=>$(x).hidden=x!==v);
-const pages=['pLista','pAdmin','pMatriz'];
+const pages=['pLista','pAdmin','pMatriz','pResultado'];
 const page=p=>{show('vApp');pages.forEach(x=>$(x).hidden=x!==p);window.scrollTo(0,0)};
 const isNA=(S,c,a)=>!!(a.g&&S.na?.[c.id+':'+a.g]);
 const totalOf=S=>C.reduce((s,c)=>s+c.a.filter(a=>!isNA(S,c,a)).length,0);
@@ -769,7 +794,8 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]
  if(act==='lista'){await flush();openLista()}
  if(act==='admin'){await flush();openAdmin()}
  if(act==='senha'){await flush();$('sTit').textContent='Trocar senha';$('sCancel').hidden=false;$('sMsg').hidden=true;show('vSenha')}
- if(act==='voltar'){await flush();RO&&PERFIL?.admin?openAdmin():openLista()}});
+ if(act==='voltar'){await flush();RO&&PERFIL?.admin?openAdmin():openLista()}
+ if(act==='respostas'){page('pMatriz');render()}});
 
 // ---------- Lista ----------
 async function openLista(){page('pLista');const box=$('lista');box.innerHTML='<p class="empty">Carregando…</p>';
@@ -780,9 +806,10 @@ async function openLista(){page('pLista');const box=$('lista');box.innerHTML='<p
   return `<article class="ev"><p class="nm">${esc(r.negocio||'Sem nome')}</p><p class="meta">Atualizada em ${esc(dt(r.atualizado_em))} · ${n} de ${T} respostas</p>
   <p class="sc"><b>${fmt(g)}</b><span>${g?esc(lvOf(g).nome):'Em andamento'}</span></p>
   <p class="mini">${C.map((c,i)=>`<i title="${c.nome}"><u style="width:${avgs[i]*20}%;background:${c.cor}"></u></i>`).join('')}</p>
-  <p class="row"><button class="btn small solid" data-open="${esc(r.id)}" type="button">${n<T?'Continuar':'Abrir'}</button><button class="btn small danger" data-del="${esc(r.id)}" type="button">Excluir</button></p></article>`}).join('')}
-$('lista').addEventListener('click',async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+  <p class="row">${n<T?`<button class="btn small solid" data-open="${esc(r.id)}" type="button">Continuar</button>`:`<button class="btn small solid" data-res="${esc(r.id)}" type="button">Ver resultado</button><button class="btn small" data-open="${esc(r.id)}" type="button">Editar respostas</button>`}<button class="btn small danger" data-del="${esc(r.id)}" type="button">Excluir</button></p></article>`}).join('')}
+$('lista').addEventListener('click',async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]'),rs=e.target.closest('[data-res]');
  if(o)openMatriz(o.dataset.open);
+ if(rs)openMatriz(rs.dataset.res,true);
  if(d){if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='Confirmar exclusão';setTimeout(()=>{d.dataset.arm='';d.textContent='Excluir'},3000);return}
   const {error}=await sb.from('avaliacoes').delete().eq('id',d.dataset.del);toast(error?'Não foi possível excluir':'Avaliação excluída');openLista()}});
 $('bNova').onclick=async()=>{const dados=blank();dados.info.data=new Date().toISOString().slice(0,10);
@@ -803,13 +830,14 @@ $('camadas').innerHTML=C.map((c,ci)=>`
  </div>`).join('')}
 </section>`).join('');
 
-async function openMatriz(id){
+async function openMatriz(id,res){
  const {data,error}=await sb.from('avaliacoes').select('*').eq('id',id).single();
  if(error||!data){toast('Não foi possível abrir a avaliação');return}
  CUR=data;S=Object.assign(blank(),data.dados||{});RO=data.user_id!==ME.id;
  $('roNote').hidden=!RO;
  document.querySelectorAll('#pMatriz input,#pMatriz textarea,#pMatriz .opt').forEach(el=>el.disabled=RO);
  page('pMatriz');fill();setStatus(RO?'Somente leitura':'Salvo automaticamente');
+ if(res||(RO&&doneOf(S)>=totalOf(S)))openResultado();
 }
 function fill(){
  document.querySelectorAll('[data-k]').forEach(el=>el.value=S.info[el.dataset.k]||'');
@@ -818,7 +846,7 @@ function fill(){
  render();
 }
 function render(){
- const {avgs,g}=scoreOf(S);let tot=0;
+ const {avgs}=scoreOf(S);let tot=0;
  C.forEach((c,i)=>{const o=S.s[c.id]||{};const act=c.a.map((a,k)=>!isNA(S,c,a));const len=act.filter(Boolean).length;const n=c.a.filter((a,k)=>act[k]&&o[k]).length;tot+=n;
   $('cn-'+c.id).textContent=fmt(avgs[i]);$('cl-'+c.id).textContent=avgs[i]?lvOf(avgs[i]).nome:'Sem nota';$('cc-'+c.id).textContent=`${n} de ${len} respondidas`;
   $('st-'+c.id).textContent=`${n}/${len}`;$('st-'+c.id).parentElement.classList.toggle('done',len>0&&n===len);
@@ -826,34 +854,43 @@ function render(){
   document.querySelectorAll(`#cam-${c.id} .asp[data-g]`).forEach(el=>el.classList.toggle('na',!!(el.dataset.g&&S.na[el.dataset.g])));
   c.a.forEach((_,ai)=>{const v=o[ai]||0;
    document.querySelectorAll(`.opt[data-c="${c.id}"][data-a="${ai}"]`).forEach(b=>{const on=+b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})})});
- const rated=avgs.filter(Boolean);
- $('rN').textContent=fmt(g);$('rL').textContent=g?lvOf(g).nome:'Sem respostas';
- const TOTAL=totalOf(S);$('rC').textContent=`${tot} de ${TOTAL} respostas`;
-  $('bars').innerHTML=C.map((c,i)=>`<div class="bar"><span>${c.nome}</span><span class="t"><i style="width:${avgs[i]*20}%;background:${c.cor}"></i></span><span class="v">${fmt(avgs[i])}</span></div>`).join('');
+ const T=totalOf(S),falta=T-tot;
+ $('prog').textContent=`${tot} de ${T} respondidas`;
+ $('fimTxt').innerHTML=falta?`${falta>1?'Faltam':'Falta'} <b>${falta} ${falta>1?'respostas':'resposta'}</b> para ver o seu resultado.`:'<b>Tudo respondido!</b> Seu resultado está pronto.';
+ $('bVer').classList.toggle('pend',!!falta);
+}
+function renderResultado(){
+ const {avgs,g}=scoreOf(S);const rated=avgs.filter(Boolean);
+ $('rN').textContent=fmt(g);$('rL').textContent=g?lvOf(g).nome:'';
+ $('rC').textContent=`${doneOf(S)} de ${totalOf(S)} respostas`;
+ $('resMeta').textContent=[S.info.negocio,S.info.segmento,S.info.data?new Date(S.info.data+'T12:00').toLocaleDateString('pt-BR'):''].filter(Boolean).join(' · ');
+ $('resLead').textContent=g?FINAL_MSG[lvOf(g).n-1]:'';
+ $('bars').innerHTML=C.map((c,i)=>`<div class="bar"><span>${c.nome}</span><span class="t"><i style="width:${avgs[i]*20}%;background:${c.cor}"></i></span><span class="v">${fmt(avgs[i])}</span></div>`).join('');
  const al=[];const crit=C.filter((c,i)=>avgs[i]&&avgs[i]<2.5);
  if(crit.length)al.push(`<p class="alert"><b>Atenção ${crit.length>1?'às camadas':'à camada'} ${crit.map(c=>c.nome).join(crit.length>2?', ':' e ').replace(/, ([^,]*)$/,' e $1')}.</b> Uma camada fraca pode estragar a experiência inteira, mesmo que a média pareça boa.</p>`);
  if(rated.length>=2){const mx=Math.max(...rated),mn=Math.min(...rated);if(mx-mn>=2)al.push(`<p class="alert"><b>Camadas desalinhadas:</b> ${fmt(mx-mn)} pontos entre a mais forte e a mais fraca. O cliente sente essa diferença.</p>`)}
  $('alerts').innerHTML=al.join('');
- drawAlvo(avgs);renderPlano(avgs,g,tot,TOTAL);
-}
-function renderPlano(avgs,g,tot,TOTAL){
- const box=$('planoBody');
- if(!tot){box.innerHTML='<p class="lead" style="color:var(--soft);margin-top:10px">Responda às perguntas acima para ver o seu resultado e as recomendações.</p>';return}
  const camMsg=v=>CAM_MSG.find(([t])=>v<t)[1];
+ $('camsum').innerHTML=C.map((c,i)=>`<div style="--c:${c.cor}"><b>${c.nome} · ${fmt(avgs[i])}</b><span>${avgs[i]?camMsg(avgs[i]):'Sem respostas.'}</span></div>`).join('');
  const items=[];C.forEach((c,ci)=>c.a.forEach((a,ai)=>{const v=isNA(S,c,a)?0:S.s[c.id]?.[ai];if(v)items.push({c,a,v,cav:avgs[ci],cn:a.g?c.grupos[a.g].nome:c.nome})}));
  const ord=(x,y)=>x.v-y.v||x.cav-y.cav;
  const top=items.filter(x=>x.v>=4).sort((x,y)=>y.v-x.v);
  const first=C.map(c=>items.filter(x=>x.c===c&&x.v<=3).sort(ord)[0]).filter(Boolean).sort(ord);
  const rec=(x,k)=>`<div class="rec" style="--c:${x.c.cor}"><span class="tg"></span><p class="t">${x.a.t} <small>· ${x.cn} · nota ${x.v}</small></p><p>${x.a.r[k]}</p></div>`;
- let h=`<p class="lead">${g?FINAL_MSG[lvOf(g).n-1]:''}${tot<TOTAL?` <b>Faltam ${TOTAL-tot} respostas para o resultado completo.</b>`:''}</p>`;
- h+=`<h3>Como está cada camada</h3><div class="camsum">${C.map((c,i)=>`<div style="--c:${c.cor}"><b>${c.nome} · ${fmt(avgs[i])}</b><span>${avgs[i]?camMsg(avgs[i]):'Ainda sem respostas.'}</span></div>`).join('')}</div>`;
+ let h='';
  if(top.length)h+=`<h3>Seus pontos fortes</h3><p class="sub2">O que o seu negócio já faz bem: itens com nota 4 (Marcante) ou 5 (Memorável).</p><div class="strong">${top.map(x=>`<span style="--c:${x.c.cor}">${x.a.t} <small>· ${x.cn} · ${x.v}</small></span>`).join('')}</div>`;
  if(first.length)h+=`<h3>Comece por aqui</h3><p class="sub2">A oportunidade de melhoria mais importante em cada camada, de acordo com as suas respostas.</p>`+first.map(x=>rec(x,x.v<=2?0:1)).join('');
  else h+=`<h3>Sem pontos críticos</h3><p style="color:var(--soft)">Nenhum item ficou com nota 3 ou menos. Continue ouvindo os clientes para manter o nível.</p>`;
  const msg=`Olá! Fiz a autoavaliação da experiência do meu negócio${S.info.negocio?' '+S.info.negocio:''} e quero agendar o diagnóstico completo da Sinta.`;
  h+=`<div class="cta"><h3>Quer saber como criar uma experiência que potencialize os resultados do seu negócio?</h3><a class="btn pinkb" id="bWpp" href="${WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg):'#'}" target="_blank" rel="noopener">Agende aqui seu diagnóstico completo</a></div>`;
- box.innerHTML=h;
+ $('resBody').innerHTML=h;
+ drawAlvo(avgs);
 }
+async function openResultado(){await flush();$('roNote2').hidden=!RO;$('bResp').textContent=RO?'← Ver as respostas':'← Voltar às respostas';page('pResultado');renderResultado()}
+$('bVer').onclick=()=>{const falta=totalOf(S)-doneOf(S);
+ if(falta){const miss=[...document.querySelectorAll('#camadas .asp:not(.na)')].find(el=>!el.querySelector('.opt.on'));
+  toast(`${falta>1?'Faltam':'Falta'} ${falta} ${falta>1?'respostas':'resposta'}`);if(miss){miss.scrollIntoView({behavior:'smooth',block:'center'});miss.classList.add('miss');setTimeout(()=>miss.classList.remove('miss'),2500)}return}
+ openResultado()};
 const svg=$('alvo');
 function drawAlvo(avgs){
  const W=svg.clientWidth||330,H=svg.clientHeight||320,cx=W/2,cy=H/2,R=Math.max(70,Math.min((W/2-50)/.95-16,H/2-30));
@@ -877,7 +914,7 @@ function drawAlvo(avgs){
   h+=`<text x="${xx}" y="${y+(up?-2:14)}" text-anchor="middle" font-size="13" font-weight="600" fill="#FBF8F4" font-family="Inter,sans-serif" paint-order="stroke" stroke="#2A1B3D" stroke-width="5" stroke-linejoin="round">${c.nome}</text>`});
  svg.innerHTML=h;
 }
-const ro=new ResizeObserver(()=>{if(!$('pMatriz').hidden)drawAlvo(scoreOf(S).avgs)});ro.observe(svg);
+const ro=new ResizeObserver(()=>{if(!$('pResultado').hidden)drawAlvo(scoreOf(S).avgs)});ro.observe(svg);
 
 function setStatus(t){$('status').textContent=t}
 function queueSave(){if(RO||!CUR)return;dirty=true;setStatus('Salvando…');clearTimeout(saveT);saveT=setTimeout(flush,1000)}
@@ -897,8 +934,7 @@ $('pMatriz').addEventListener('input',e=>{const t=e.target;if(RO)return;
  else return;
  render();queueSave()});
 $('bPrint').onclick=()=>{try{window.print()}catch(e){toast('Use o menu do navegador para imprimir')}};
-$('planoBody').addEventListener('click',e=>{const a=e.target.closest('#bWpp');if(a&&/^550{11}$/.test(WHATSAPP)){e.preventDefault();toast('Número do WhatsApp ainda não configurado')}});
-$('bPlano').onclick=()=>$('plano').scrollIntoView({behavior:'smooth'});
+$('resBody').addEventListener('click',e=>{const a=e.target.closest('#bWpp');if(a&&/^550{11}$/.test(WHATSAPP)){e.preventDefault();toast('Número do WhatsApp ainda não configurado')}});
 
 // ---------- Painel ----------
 let ADM={perfis:[],avs:[]};
