@@ -46,6 +46,16 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:60
 .f input,.f textarea,.f select,textarea.note{min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);font-size:16px;font-weight:400;color:var(--ink)}
 .msg{font-size:14px;border-radius:12px;padding:10px 12px;background:#FDE7F3;color:#7A1D55}.msg.ok{background:#E9F4DC;color:#2F5212}
 .link{background:none;border:0;padding:0;color:var(--violet);font-weight:600;cursor:pointer;text-decoration:underline;font-size:14px;align-self:flex-start;min-height:32px}
+.auth.wide{width:min(620px,calc(100% - 32px))}
+.leadf{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);cursor:pointer;line-height:1.45}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--plum)}
+.resume{background:var(--card2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;border-left:6px solid var(--pink)}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small2{align-self:center;font-size:13px;color:var(--mute)}
+.ctc{display:flex;flex-direction:column;font-size:14px}.ctc a{color:var(--violet);font-weight:600}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
 /* lista */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:32px 0 24px}
 .head p{color:var(--soft);margin-top:8px;max-width:62ch}
@@ -127,17 +137,19 @@ details.nt textarea{width:100%;margin-top:8px;resize:vertical}
 .btn.big{min-height:60px;padding:12px 30px;font-size:18px;font-family:Outfit,sans-serif;line-height:1.25;max-width:640px;white-space:normal}
 .btn.pend{opacity:.55}
 .asp.miss{outline:3px solid var(--pink);outline-offset:-3px}
-.rhead{margin:28px 0 8px;display:flex;flex-direction:column;gap:10px}.rhead .lead{color:var(--soft);font-size:18px;max-width:66ch}.rmeta{font-size:14px;font-weight:600;color:var(--mute)}
-.rgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;margin:20px 0 24px;align-items:start}
+.rhead{margin:28px 0 8px;display:flex;flex-direction:column;gap:10px}.rhead .lead{color:var(--soft);font-size:18px;max-width:66ch}.rmeta{font-size:13px;font-weight:600;color:#A99BBE;margin-bottom:-8px}
+.expl{font-size:15.5px;line-height:1.5;color:#E6DDF2;border-top:1px solid #45345C;padding-top:14px}
+.rgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;margin:24px 0;align-items:start}
 .camsum.col{grid-template-columns:minmax(0,1fr)}
+.rgrid .plano{margin-top:0}
 #resBody h3:first-child{margin-top:0}
 @media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 /* resultado */
 aside.res{background:var(--plum);color:#FBF8F4;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
-aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
-.big{display:flex;align-items:flex-end;gap:14px}
-.big .n{font-family:Outfit,sans-serif;font-size:clamp(60px,7vw,80px);font-weight:600;line-height:.9;letter-spacing:-.03em}
-.big .lab{font-family:Outfit,sans-serif;font-size:22px;font-weight:600;color:var(--pink)}.big .sub{font-size:13px;color:#CDBFE0}
+aside .kick{font-family:Outfit,sans-serif;font-size:24px;line-height:1.15;font-weight:600;color:#FBF8F4;margin-top:4px;text-wrap:balance}
+.big{display:flex;align-items:flex-end;gap:16px;margin-top:-4px}
+.big .n{font-family:Outfit,sans-serif;font-size:clamp(88px,10vw,116px);font-weight:700;line-height:.85;letter-spacing:-.04em}
+.big .lab{font-family:Outfit,sans-serif;font-size:30px;line-height:1.05;font-weight:600;color:var(--pink)}.big .sub{font-size:13px;color:#CDBFE0}
 .fig{position:relative;height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:#CDBFE0;text-align:center;margin-top:-6px}
 .bars{display:flex;flex-direction:column;gap:9px}
@@ -173,6 +185,31 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
   <h2>Como está a experiência do seu negócio?</h2>
   <p class="lead" id="cfgTxt">Para usar com login, cole a Project URL e a chave anon do Supabase no arquivo <b>config.js</b> (passo a passo no LEIA-ME). Enquanto isso, você pode experimentar a matriz no modo demonstração.</p>
   <button class="btn solid" id="bDemo" type="button">Avalie sua experiência</button>
+</section>
+
+<section id="vInicio" class="auth wide" hidden>
+  <div class="slot-brand"></div>
+  <h2>Como está a experiência do seu negócio?</h2>
+  <p class="lead">Descubra em cerca de 15 minutos como o seu cliente vive a experiência do seu negócio, e receba um resultado com o que fazer primeiro. É gratuito.</p>
+  <div class="resume" id="resumeBox" hidden>
+    <p>Você tem uma avaliação em andamento<span id="resumeNome"></span>.</p>
+    <div class="row2"><button class="btn solid" id="bResume" type="button">Continuar de onde parei</button><button class="link" id="bDescartar" type="button">Começar uma nova</button></div>
+  </div>
+  <form id="fLead" class="leadf" novalidate>
+    <label class="f">Seu nome *<input id="ldNome" autocomplete="name" maxlength="120" required></label>
+    <div class="two">
+      <label class="f">E-mail *<input id="ldEmail" type="email" autocomplete="email" maxlength="160" required></label>
+      <label class="f">WhatsApp ou telefone *<input id="ldTel" type="tel" autocomplete="tel" maxlength="30" placeholder="(00) 00000-0000" required></label>
+    </div>
+    <div class="two">
+      <label class="f">Nome do negócio *<input id="ldNeg" maxlength="160" required></label>
+      <label class="f">Ramo<input id="ldRamo" maxlength="120" placeholder="Ex.: cafeteria, clínica, loja"></label>
+    </div>
+    <label class="consent"><input type="checkbox" id="ldOk"><span>Autorizo a Sinta a guardar estes dados e as minhas respostas e a entrar em contato comigo sobre o resultado e serviços de consultoria. Posso pedir a exclusão dos meus dados a qualquer momento pelo WhatsApp (53) 98113-1892.</span></label>
+    <p id="ldMsg" class="msg" hidden></p>
+    <button class="btn solid big" type="submit">Começar a avaliação</button>
+  </form>
+  <button class="link small2" id="bArea" type="button">Área da Sinta</button>
 </section>
 
 <section id="vLogin" class="auth" hidden>
@@ -214,10 +251,11 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
     <div class="slot-brand"></div>
     <nav class="nav">
       <span class="who" id="who"></span>
-      <button class="btn small" data-act="lista" type="button">Minhas avaliações</button>
+      <button class="btn small" data-act="nova-aberta" id="bNovaAb" type="button" hidden>Nova avaliação</button>
+      <button class="btn small" data-act="lista" id="bLista" type="button">Minhas avaliações</button>
       <button class="btn small" data-act="admin" id="bAdmin" type="button" hidden>Painel</button>
       <button class="btn small" data-act="senha" id="bSenha" type="button">Minha senha</button>
-      <button class="btn small" data-act="sair" type="button">Sair</button>
+      <button class="btn small" data-act="sair" id="bSair" type="button">Sair</button>
     </nav>
   </header>
 
@@ -231,12 +269,14 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
 
   <section id="pAdmin" hidden>
     <div class="head">
-      <div><h1>Painel da Sinta</h1><p>Quem tem acesso, quem está ativo e todas as avaliações. Para liberar um cliente novo, crie o usuário no Supabase (Authentication &gt; Users &gt; Add user &gt; Create new user) com uma senha provisória.</p></div>
+      <div><h1>Painel da Sinta</h1><p id="admTxt">Quem tem acesso, quem está ativo e todas as avaliações. Para liberar um cliente novo, crie o usuário no Supabase (Authentication &gt; Users &gt; Add user &gt; Create new user) com uma senha provisória.</p></div>
       <button class="btn" id="bCsv" type="button">Exportar avaliações (.csv)</button>
     </div>
-    <div class="sec"><h2>Clientes</h2><p>Pausar bloqueia o acesso na hora, sem apagar nada. Reativar devolve o acesso com todas as avaliações.</p>
+    <div class="sec" id="secLeads" hidden><h2>Leads da autoavaliação</h2><p>Quem preencheu a autoavaliação aberta, com o contato e a nota. "Em andamento" é quem começou e ainda não terminou: também é um lead.</p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Nome</th><th>Contato</th><th>Negócio</th><th class="num">Nota</th><th>Situação</th><th>Data</th><th></th></tr></thead><tbody id="tLeads"></tbody></table></div></div>
+    <div class="sec" id="secClientes"><h2>Clientes</h2><p>Pausar bloqueia o acesso na hora, sem apagar nada. Reativar devolve o acesso com todas as avaliações.</p>
       <div class="scroll"><table class="tbl"><thead><tr><th>E-mail</th><th>Situação</th><th class="num">Avaliações</th><th>Desde</th><th></th></tr></thead><tbody id="tPerfis"></tbody></table></div></div>
-    <div class="sec"><h2>Todas as avaliações</h2><p>Avaliações de clientes abrem só para leitura.</p>
+    <div class="sec" id="secAvs"><h2>Todas as avaliações</h2><p>Avaliações de clientes abrem só para leitura.</p>
       <div class="scroll"><table class="tbl"><thead><tr><th>Negócio</th><th>Cliente</th><th class="num">Nota</th><th>Nível</th><th>Atualizada</th><th></th></tr></thead><tbody id="tAvs"></tbody></table></div></div>
   </section>
 
@@ -273,18 +313,15 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
   <section id="pResultado" hidden>
     <div class="bar2">
       <button class="btn small" data-act="respostas" id="bResp" type="button">← Voltar às respostas</button>
-      <button class="btn small solid" id="bPrint" type="button">Imprimir / PDF</button>
+      <span class="row2"><button class="btn small" data-act="nova-aberta" id="bNovaRes" type="button" hidden>Fazer nova avaliação</button><button class="btn small solid" id="bPrint" type="button">Imprimir / PDF</button></span>
     </div>
     <p class="ro" id="roNote2" hidden>Você está vendo a avaliação de um cliente, só para leitura.</p>
-    <header class="rhead">
-      <p class="rmeta" id="resMeta"></p>
-      <h1>Veja aqui seu resultado e como tornar a experiência do seu cliente ainda melhor!</h1>
-      <p class="lead" id="resLead"></p>
-    </header>
     <div class="rgrid">
       <aside class="res" aria-label="Resultado">
-        <p class="kick">A experiência do seu negócio é</p>
+        <p class="rmeta" id="resMeta"></p>
+        <p class="kick">A experiência do seu negócio&nbsp;é</p>
         <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL"></p><p class="sub" id="rC"></p></div></div>
+        <p class="expl" id="resLead"></p>
         <div class="fig"><svg id="alvo" role="img" aria-label="Gráfico em alvo das cinco camadas"></svg></div>
         <p class="cap">Quanto mais perto do centro, melhor a experiência.</p>
         <div class="bars" id="bars"></div>
@@ -722,12 +759,12 @@ const FINAL_MSG=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const lvOf=v=>v?LV[Math.min(4,Math.max(0,Math.round(v)-1))]:null;
-const fmt=v=>v?Number(v).toFixed(1).replace('.',','):'–';
+const fmt=v=>v?(Math.round(Number(v)*10+1e-9)/10).toFixed(1).replace('.',','):'–';
 const dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'';
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800)};
 const blank=()=>({info:{},s:{},n:{},na:{}});
 const brand=$('tBrand').innerHTML;document.querySelectorAll('.slot-brand').forEach(e=>e.innerHTML=brand);
-const views=['vConfig','vLogin','vSenha','vInativo','vApp'];
+const views=['vConfig','vInicio','vLogin','vSenha','vInativo','vApp'];
 const show=v=>views.forEach(x=>$(x).hidden=x!==v);
 const pages=['pLista','pAdmin','pMatriz','pResultado'];
 const page=p=>{show('vApp');pages.forEach(x=>$(x).hidden=x!==p);window.scrollTo(0,0)};
@@ -742,6 +779,7 @@ function localClient(){
  const KEY='sinta-demo-v2';const U={id:'demo',email:'demonstração'};
  let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!db||!db.perfis)db={perfis:[{id:'demo',email:'demonstração',ativo:true,admin:true,criado_em:new Date().toISOString()}],avaliacoes:[]};
+ if(!db.autoavaliacoes_abertas)db.autoavaliacoes_abertas=[];
  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
  class Q{constructor(t){this.t=t;this.f=[];this.op='select';this.one=false}
   select(){return this}eq(k,v){this.f.push([k,v]);return this}order(){return this}
@@ -754,14 +792,20 @@ function localClient(){
    else{const f=db[this.t].filter(m);out=this.one?(f[0]||null):f}
    if(this.op!=='select')persist();
    return Promise.resolve({data:JSON.parse(JSON.stringify(out)),error:null}).then(res,rej)}}
- return{demo:true,auth:{getSession:async()=>({data:{session:{user:U}}}),onAuthStateChange(){},signInWithPassword:async()=>({error:null}),signOut:async()=>{},updateUser:async()=>({error:null})},from:t=>new Q(t)};
+ const rpc=async(fn,a)=>{const now=new Date().toISOString();const L=db.autoavaliacoes_abertas;let r=L.find(x=>x.id===a.p_id);
+  const v={nome:a.p_nome,email:a.p_email,telefone:a.p_telefone,negocio:a.p_negocio,ramo:a.p_ramo,consentimento:true,dados:a.p_dados,nota_final:a.p_nota,atualizado_em:now};
+  if(r)Object.assign(r,v,{completa:r.completa||a.p_completa});else L.unshift(Object.assign({id:a.p_id,criado_em:now,completa:a.p_completa},v));persist();return{data:null,error:null}};
+ return{demo:true,rpc,auth:{getSession:async()=>({data:{session:{user:U}}}),onAuthStateChange(){},signInWithPassword:async()=>({error:null}),signOut:async()=>{},updateUser:async()=>({error:null})},from:t=>new Q(t)};
 }
 
 // ---------- Conexão ----------
 const CFG=window.SINTA_CONFIG||{};
+// Modo de acesso: 'aberto' (sem login, com cadastro de lead) ou 'login' (só clientes com usuário e senha)
+const ACESSO=CFG.acesso==='login'?'login':'aberto';
+const LKEY='sinta-autoavaliacao';
 const hasCfg=CFG.url&&CFG.key&&!/COLE_AQUI/.test(CFG.url+CFG.key)&&window.supabase;
 const hashType=(new URLSearchParams(location.hash.slice(1))).get('type');
-let sb=null,ME=null,PERFIL=null,CUR=null,S=blank(),RO=false,saveT=null,dirty=false;
+let sb=null,ME=null,PERFIL=null,CUR=null,S=blank(),RO=false,saveT=null,dirty=false,PUB=false,AB=null;
 
 async function boot(){
  const {data:{session}}=await sb.auth.getSession();
@@ -771,10 +815,35 @@ async function boot(){
  const {data,error}=await sb.from('perfis').select('*').eq('id',ME.id).maybeSingle();
  PERFIL=data;
  if(error||!data||!data.ativo){show('vInativo');return}
- $('who').textContent=ME.email;$('bAdmin').hidden=!data.admin;$('bSenha').hidden=!!sb.demo;
+ PUB=false;document.body.classList.remove('publico');
+ $('who').textContent=ME.email;$('bAdmin').hidden=!data.admin;$('bSenha').hidden=!!sb.demo;$('bLista').hidden=ACESSO==='aberto';$('bNovaAb').hidden=true;$('bSair').hidden=false;
+ if(ACESSO==='aberto'){if(data.admin)openAdmin();else showInicio();return}
  openLista();
 }
-function start(client){sb=client;$('demoBar').hidden=!sb.demo;sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('vSenha')});boot()}
+function start(client){sb=client;$('demoBar').hidden=!sb.demo;sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('vSenha')});
+ if(ACESSO==='aberto'&&location.hash!=='#sinta'&&hashType!=='recovery'&&hashType!=='invite')showInicio();else boot()}
+// ---------- Modo aberto (sem login) ----------
+const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem(LKEY));return v&&v.id&&v.lead?v:null}catch(e){return null}};
+const saveLocal=()=>{if(!AB)return;try{localStorage.setItem(LKEY,JSON.stringify({id:AB.id,lead:AB.lead,S}))}catch(e){}};
+const clearLocal=()=>{try{localStorage.removeItem(LKEY)}catch(e){}};
+const uuid=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const x=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return `${x.slice(0,8)}-${x.slice(8,12)}-${x.slice(12,16)}-${x.slice(16,20)}-${x.slice(20)}`};
+function showInicio(){PUB=false;show('vInicio');const L=loadLocal();$('resumeBox').hidden=!L;$('fLead').hidden=!!L;
+ if(L)$('resumeNome').textContent=L.S?.info?.negocio?` de ${L.S.info.negocio}`:'';$('ldMsg').hidden=true}
+function enterPublic(){PUB=true;RO=false;ME=null;document.body.classList.add('publico');
+ $('who').textContent='';['bLista','bAdmin','bSenha','bSair'].forEach(i=>$(i).hidden=true);$('bNovaAb').hidden=false;
+ CUR={id:AB.id};$('roNote').hidden=true;document.querySelectorAll('#pMatriz input,#pMatriz textarea,#pMatriz .opt').forEach(el=>el.disabled=false);
+ page('pMatriz');fill();setStatus('Salvo automaticamente')}
+$('bResume').onclick=()=>{const L=loadLocal();if(!L)return showInicio();AB={id:L.id,lead:L.lead};S=Object.assign(blank(),L.S||{});enterPublic();if(doneOf(S)>=totalOf(S))openResultado()};
+$('bDescartar').onclick=()=>{$('resumeBox').hidden=true;$('fLead').hidden=false};
+$('bArea').onclick=()=>{boot()};
+$('fLead').addEventListener('submit',async e=>{e.preventDefault();const m=$('ldMsg');m.hidden=true;
+ const nome=$('ldNome').value.trim(),email=$('ldEmail').value.trim(),tel=$('ldTel').value.trim(),neg=$('ldNeg').value.trim(),ramo=$('ldRamo').value.trim();
+ const err=nome.length<2?'Escreva o seu nome.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Confira o seu e-mail.':tel.replace(/\D/g,'').length<10?'Escreva o telefone com DDD.':!neg?'Escreva o nome do seu negócio.':!$('ldOk').checked?'Para continuar, marque a autorização de uso dos dados.':'';
+ if(err){m.className='msg';m.textContent=err;m.hidden=false;return}
+ AB={id:uuid(),lead:{nome,email,telefone:tel}};S=blank();S.info={negocio:neg,segmento:ramo,data:new Date().toISOString().slice(0,10)};
+ saveLocal();dirty=true;CUR={id:AB.id};const ok=await flush();
+ if(ok===false){m.className='msg';m.textContent='Não foi possível começar agora. Confira a sua conexão e tente de novo.';m.hidden=false;return}
+ $('fLead').reset();enterPublic()});
 $('bDemo').onclick=()=>start(localClient());
 
 $('fLogin').addEventListener('submit',async e=>{e.preventDefault();const m=$('lMsg');m.hidden=true;
@@ -790,11 +859,12 @@ $('fSenha').addEventListener('submit',async e=>{e.preventDefault();const m=$('sM
 $('sCancel').onclick=()=>{$('fSenha').reset();boot()};
 
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
- if(act==='sair'){await flush();await sb.auth.signOut();if(sb.demo){show('vConfig');$('demoBar').hidden=true}else show('vLogin')}
+ if(act==='sair'){await flush();await sb.auth.signOut();if(ACESSO==='aberto'){showInicio();return}if(sb.demo){show('vConfig');$('demoBar').hidden=true}else show('vLogin')}
+ if(act==='nova-aberta'){await flush();clearLocal();AB=null;showInicio();return}
  if(act==='lista'){await flush();openLista()}
  if(act==='admin'){await flush();openAdmin()}
  if(act==='senha'){await flush();$('sTit').textContent='Trocar senha';$('sCancel').hidden=false;$('sMsg').hidden=true;show('vSenha')}
- if(act==='voltar'){await flush();RO&&PERFIL?.admin?openAdmin():openLista()}
+ if(act==='voltar'){await flush();if(PUB){showInicio();return}RO&&PERFIL?.admin?openAdmin():openLista()}
  if(act==='respostas'){page('pMatriz');render()}});
 
 // ---------- Lista ----------
@@ -830,7 +900,7 @@ $('camadas').innerHTML=C.map((c,ci)=>`
  </div>`).join('')}
 </section>`).join('');
 
-async function openMatriz(id,res){
+async function openMatriz(id,res){PUB=false;AB=null;
  const {data,error}=await sb.from('avaliacoes').select('*').eq('id',id).single();
  if(error||!data){toast('Não foi possível abrir a avaliação');return}
  CUR=data;S=Object.assign(blank(),data.dados||{});RO=data.user_id!==ME.id;
@@ -886,7 +956,7 @@ function renderResultado(){
  $('resBody').innerHTML=h;
  drawAlvo(avgs);
 }
-async function openResultado(){await flush();$('roNote2').hidden=!RO;$('bResp').textContent=RO?'← Ver as respostas':'← Voltar às respostas';page('pResultado');renderResultado()}
+async function openResultado(){await flush();$('bNovaRes').hidden=!PUB;$('roNote2').hidden=!RO;$('bResp').textContent=RO?'← Ver as respostas':'← Voltar às respostas';page('pResultado');renderResultado()}
 $('bVer').onclick=()=>{const falta=totalOf(S)-doneOf(S);
  if(falta){const miss=[...document.querySelectorAll('#camadas .asp:not(.na)')].find(el=>!el.querySelector('.opt.on'));
   toast(`${falta>1?'Faltam':'Falta'} ${falta} ${falta>1?'respostas':'resposta'}`);if(miss){miss.scrollIntoView({behavior:'smooth',block:'center'});miss.classList.add('miss');setTimeout(()=>miss.classList.remove('miss'),2500)}return}
@@ -917,12 +987,13 @@ function drawAlvo(avgs){
 const ro=new ResizeObserver(()=>{if(!$('pResultado').hidden)drawAlvo(scoreOf(S).avgs)});ro.observe(svg);
 
 function setStatus(t){$('status').textContent=t}
-function queueSave(){if(RO||!CUR)return;dirty=true;setStatus('Salvando…');clearTimeout(saveT);saveT=setTimeout(flush,1000)}
+function queueSave(){if(RO||!CUR)return;if(PUB)saveLocal();dirty=true;setStatus('Salvando…');clearTimeout(saveT);saveT=setTimeout(flush,1000)}
 async function flush(){clearTimeout(saveT);if(!dirty||RO||!CUR)return;dirty=false;
- const {g}=scoreOf(S);
- const {error}=await sb.from('avaliacoes').update({negocio:S.info.negocio||null,nota_final:g?Math.round(g*10)/10:null,dados:S}).eq('id',CUR.id);
- if(error){dirty=true;setStatus('Não foi possível salvar. Verifique a conexão.');return}
- setStatus('Salvo automaticamente')}
+ const {g}=scoreOf(S);const nota=g?Math.round(g*10)/10:null;let error;
+ if(PUB||(AB&&CUR&&CUR.id===AB.id)){saveLocal();({error}=await sb.rpc('salvar_autoavaliacao',{p_id:AB.id,p_nome:AB.lead.nome,p_email:AB.lead.email,p_telefone:AB.lead.telefone,p_negocio:S.info.negocio||null,p_ramo:S.info.segmento||null,p_consentimento:true,p_dados:S,p_nota:nota,p_completa:doneOf(S)>=totalOf(S)}))}
+ else ({error}=await sb.from('avaliacoes').update({negocio:S.info.negocio||null,nota_final:nota,dados:S}).eq('id',CUR.id));
+ if(error){dirty=true;setStatus('Não foi possível salvar. Verifique a conexão.');return false}
+ setStatus('Salvo automaticamente');return true}
 window.addEventListener('beforeunload',e=>{if(dirty){flush();e.preventDefault();e.returnValue=''}});
 
 $('camadas').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||RO)return;
@@ -937,8 +1008,27 @@ $('bPrint').onclick=()=>{try{window.print()}catch(e){toast('Use o menu do navega
 $('resBody').addEventListener('click',e=>{const a=e.target.closest('#bWpp');if(a&&/^550{11}$/.test(WHATSAPP)){e.preventDefault();toast('Número do WhatsApp ainda não configurado')}});
 
 // ---------- Painel ----------
-let ADM={perfis:[],avs:[]};
+let ADM={perfis:[],avs:[],leads:[]};
+async function openLeads(){
+ $('tLeads').innerHTML='<tr><td colspan="7">Carregando…</td></tr>';
+ const {data,error}=await sb.from('autoavaliacoes_abertas').select('*').order('atualizado_em',{ascending:false});
+ if(error){$('tLeads').innerHTML='<tr><td colspan="7">Não foi possível carregar. Confira se o script supabase_aberto.sql foi executado.</td></tr>';return}
+ ADM.leads=data;
+ $('tLeads').innerHTML=data.map(r=>{const {g}=scoreOf(r.dados||{});const tel=String(r.telefone||'').replace(/\D/g,'');const wa=tel?(tel.length<=11?'55'+tel:tel):'';
+  return `<tr><td>${esc(r.nome)}</td><td><span class="ctc"><span>${esc(r.email)}</span>${wa?`<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(r.telefone)}</a>`:esc(r.telefone)}</span></td>
+  <td>${esc(r.negocio||'')}${r.ramo?`<br><small style="color:var(--mute)">${esc(r.ramo)}</small>`:''}</td><td class="num">${fmt(g)}</td>
+  <td>${r.completa?'<span class="pill on">Completa</span>':'<span class="pill off">Em andamento</span>'}</td><td>${esc(dt(r.atualizado_em))}</td>
+  <td><button class="btn small" data-lead="${esc(r.id)}" type="button">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="7">Nenhum lead ainda.</td></tr>';
+}
+function openLead(id){const r=(ADM.leads||[]).find(x=>x.id===id);if(!r)return;
+ PUB=false;AB=null;CUR=null;S=Object.assign(blank(),r.dados||{});RO=true;$('roNote').hidden=false;
+ document.querySelectorAll('#pMatriz input,#pMatriz textarea,#pMatriz .opt').forEach(el=>el.disabled=true);
+ page('pMatriz');fill();setStatus(`Lead: ${r.nome} · somente leitura`);if(doneOf(S)>=totalOf(S))openResultado()}
 async function openAdmin(){if(!PERFIL?.admin)return openLista();page('pAdmin');
+ const ab=ACESSO==='aberto';$('secLeads').hidden=!ab;$('secClientes').hidden=ab;$('secAvs').hidden=ab;
+ $('admTxt').textContent=ab?'Todas as pessoas que fizeram a autoavaliação aberta, com contato e resultado. Clique no telefone para chamar no WhatsApp.':'Quem tem acesso, quem está ativo e todas as avaliações. Para liberar um cliente novo, crie o usuário no Supabase (Authentication > Users > Add user > Create new user) com uma senha provisória.';
+ $('bCsv').textContent=ab?'Exportar leads (.csv)':'Exportar avaliações (.csv)';
+ if(ab)return openLeads();
  $('tPerfis').innerHTML=$('tAvs').innerHTML='<tr><td colspan="6">Carregando…</td></tr>';
  const [p,a]=await Promise.all([sb.from('perfis').select('*').order('criado_em',{ascending:false}),
   sb.from('avaliacoes').select('id,user_id,negocio,nota_final,dados,atualizado_em').order('atualizado_em',{ascending:false})]);
@@ -952,19 +1042,22 @@ async function openAdmin(){if(!PERFIL?.admin)return openLista();page('pAdmin');
   <td class="num">${fmt(g)}</td><td>${g?esc(lvOf(g).nome):'Em andamento'}</td><td>${esc(dt(r.atualizado_em))}</td>
   <td><button class="btn small" data-aopen="${esc(r.id)}" type="button">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="6">Nenhuma avaliação ainda.</td></tr>';
 }
-$('pAdmin').addEventListener('click',async e=>{const t=e.target.closest('[data-tog]'),o=e.target.closest('[data-aopen]');
+$('pAdmin').addEventListener('click',async e=>{const t=e.target.closest('[data-tog]'),o=e.target.closest('[data-aopen]'),ld=e.target.closest('[data-lead]');
  if(o)openMatriz(o.dataset.aopen);
+ if(ld)openLead(ld.dataset.lead);
  if(t){const novo=t.dataset.on!=='1';const {error}=await sb.from('perfis').update({ativo:novo}).eq('id',t.dataset.tog);
   toast(error?'Não foi possível alterar':novo?'Acesso reativado':'Acesso pausado');openAdmin()}});
 $('bCsv').onclick=()=>{const em=Object.fromEntries(ADM.perfis.map(x=>[x.id,x.email]));
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const num=v=>v?Number(v).toFixed(1).replace('.',','):'';
  const asp=C.flatMap((c,ci)=>c.a.map((a,ai)=>({c,ai,label:`${ci+1}.${ai+1} ${a.t}${a.g?' ('+c.grupos[a.g].nome+')':''}`})));
- const head=['Negócio','Ramo','Cliente','Data','Atualizada em',...C.map(c=>c.nome),'Nota final','Nível',...asp.map(x=>x.label)];
- const rows=ADM.avs.map(r=>{const d=r.dados||{};const {avgs,g}=scoreOf(d);
+ const ab=ACESSO==='aberto';
+ const head=ab?['Nome','E-mail','Telefone','Negócio','Ramo','Situação','Começou em','Atualizada em',...C.map(c=>c.nome),'Nota final','Nível',...asp.map(x=>x.label)]:['Negócio','Ramo','Cliente','Data','Atualizada em',...C.map(c=>c.nome),'Nota final','Nível',...asp.map(x=>x.label)];
+ const rows=ab?(ADM.leads||[]).map(r=>{const d=r.dados||{};const {avgs,g}=scoreOf(d);
+  return [r.nome,r.email,r.telefone,r.negocio,r.ramo,r.completa?'Completa':'Em andamento',dt(r.criado_em),dt(r.atualizado_em),...avgs.map(num),num(g),g?lvOf(g).nome:'',...asp.map(x=>d.s?.[x.c.id]?.[x.ai]||'')].map(q).join(';')}):ADM.avs.map(r=>{const d=r.dados||{};const {avgs,g}=scoreOf(d);
   return [d.info?.negocio||r.negocio,d.info?.segmento,em[r.user_id],d.info?.data,dt(r.atualizado_em),...avgs.map(num),num(g),g?lvOf(g).nome:'',...asp.map(x=>d.s?.[x.c.id]?.[x.ai]||'')].map(q).join(';')});
  const csv='﻿'+[head.map(q).join(';'),...rows].join('\r\n');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- a.download='Matriz_Sinta_avaliacoes_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Planilha exportada')}catch(e){toast('Não foi possível exportar aqui')}};
+ a.download=(ab?'Matriz_Sinta_leads_':'Matriz_Sinta_avaliacoes_')+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Planilha exportada')}catch(e){toast('Não foi possível exportar aqui')}};
 
 // ---------- Início ----------
 if(hasCfg)start(window.supabase.createClient(CFG.url,CFG.key));else show('vConfig');
