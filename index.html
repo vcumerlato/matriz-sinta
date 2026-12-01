@@ -243,7 +243,7 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
         </section>
         <div class="how">
           <div><b>1</b><span>Em cada pergunta, leia as cinco descrições e escolha a que mais se parece com o seu negócio hoje.</span></div>
-          <div><b>2</b><span>Cada descrição vale uma nota. Quanto maior, melhor a experiência. Na dúvida entre duas, escolha a menor.<span class="legend"><em><u>1</u> Ausente</em><em><u>2</u> Frágil</em><em><u>3</u> Funcional</em><em><u>4</u> Cuidada</em><em><u>5</u> Memorável</em></span></span></div>
+          <div><b>2</b><span>Cada descrição vale uma nota. Quanto maior, melhor a experiência. Na dúvida entre duas, escolha a menor.<span class="legend"><em><u>1</u> Tímida</em><em><u>2</u> Frágil</em><em><u>3</u> Funcional</em><em><u>4</u> Marcante</em><em><u>5</u> Memorável</em></span></span></div>
           <div><b>3</b><span>No final, veja o seu resultado e como melhorar ainda mais a experiência do seu cliente.</span></div>
         </div>
         <section class="info" aria-label="Dados do negócio">
@@ -279,213 +279,420 @@ aside .kick{font-size:13px;font-weight:600;color:#CDBFE0}
 // Número do WhatsApp da Sinta para o botão de diagnóstico: código do país + DDD + número, só dígitos (ex.: 5511999999999)
 const WHATSAPP=String((window.SINTA_CONFIG||{}).whatsapp||'5553981131892').replace(/\D/g,'');
 const LV=[
- {n:1,nome:'Ausente',d:'Não existe ou atrapalha o cliente.'},
- {n:2,nome:'Frágil',d:'Existe, mas falha com frequência.'},
- {n:3,nome:'Funcional',d:'Funciona, mas passa despercebido.'},
- {n:4,nome:'Cuidada',d:'Pensado com intenção; o cliente percebe o cuidado.'},
- {n:5,nome:'Memorável',d:'Marcante; o cliente lembra e conta para alguém.'}];
+ {
+  "n": 1,
+  "nome": "Tímida",
+  "d": "Não existe ou atrapalha o cliente."
+ },
+ {
+  "n": 2,
+  "nome": "Frágil",
+  "d": "Existe, mas falha com frequência."
+ },
+ {
+  "n": 3,
+  "nome": "Funcional",
+  "d": "Funciona, mas passa despercebido."
+ },
+ {
+  "n": 4,
+  "nome": "Marcante",
+  "d": "Pensado com intenção; o cliente percebe o cuidado."
+ },
+ {
+  "n": 5,
+  "nome": "Memorável",
+  "d": "Inesquecível; o cliente lembra e conta para alguém."
+ }
+];
 const C=[
- {id:'amb',nome:'Ambiente',cor:'#A9D27E',
-  def:'O lugar onde o seu cliente vive a experiência. Ele tem duas partes: o espaço físico (loja, consultório, escritório, ateliê) e o espaço digital (site, Instagram, WhatsApp, loja virtual).',
-  q:'O que os seus espaços dizem sobre o seu negócio antes de alguém falar qualquer coisa?',
-  grupos:{fisico:{nome:'Ambiente físico',d:'Loja, consultório, escritório, ateliê: o lugar onde o cliente vai até você.',na:'Meu negócio não tem espaço físico para clientes'},
-          digital:{nome:'Ambiente digital',d:'Site, Instagram, WhatsApp, loja virtual: onde o cliente encontra e fala com você pela tela.',na:'Meu negócio não tem presença digital'}},
-  a:[
-   {g:'fisico',t:'Organização e circulação',p:'No seu espaço físico, o cliente encontra o que procura e se movimenta com facilidade?',
-    ex:['O cliente se perde, não encontra preços ou produtos e precisa perguntar tudo.',
-        'Algumas áreas são confusas; faltam placas, preços ou caminhos claros.',
-        'Dá para se orientar, mas o percurso não foi pensado com cuidado.',
-        'Tudo está sinalizado e organizado; o cliente circula sem esforço.',
-        'O percurso conduz o cliente, com acessibilidade e destaques nos lugares certos.'],
-    r:['Faça o caminho do cliente, da porta até o pagamento, e anote onde ele hesita. Comece pelos pontos onde mais perguntam "onde fica?" ou "quanto custa?": sinalize preços, organize por categorias e libere a circulação.',
-       'Escolha um ponto de atenção (vitrine, balcão ou recepção) e organize-o para destacar o que mais importa para o cliente naquele momento.']},
-   {g:'fisico',t:'Aparência e identidade visual',p:'No seu espaço, cores, materiais, decoração e iluminação contam a mesma história da sua marca?',
-    ex:['Não há um estilo; cada coisa tem uma cara e o espaço parece improvisado.',
-        'Existe uma ideia de estilo, mas ela se perde em cartazes, móveis ou objetos.',
-        'O espaço é agradável, mas poderia ser de qualquer negócio do mesmo ramo.',
-        'Cores, materiais e decoração combinam entre si e lembram a sua marca.',
-        'O espaço é tão próprio que o cliente reconhece o seu negócio mesmo sem ver o nome.'],
-    r:['Escolha de 3 a 5 palavras que descrevem como você quer ser percebido e retire do espaço o que contradiz essas palavras: cartazes improvisados, objetos sem função, móveis que não combinam.',
-       'Escolha um elemento que torne o seu espaço reconhecível (uma cor, um material, um objeto marcante) e repita-o com consistência.']},
-   {g:'fisico',t:'Sensações do ambiente',p:'No seu espaço, som, cheiro, luz, temperatura, limpeza e segurança deixam o cliente confortável?',
-    ex:['Há incômodos claros: barulho, calor ou frio, cheiro ruim, sujeira ou insegurança.',
-        'O ambiente é aceitável, mas algum incômodo aparece com frequência.',
-        'Nada incomoda, mas nada foi pensado de propósito.',
-        'Luz, som, temperatura e cheiro foram escolhidos para deixar o cliente à vontade.',
-        'O ambiente dá vontade de ficar, e o cliente lembra da sensação depois.'],
-    r:['Passe 15 minutos no seu espaço como se fosse cliente, em horários diferentes, e anote o que incomoda (barulho, temperatura, cheiro, luz, limpeza). Resolva primeiro o desconforto; o encanto vem depois.',
-       'Escolha de propósito um elemento sensorial que combine com a sua marca (uma trilha sonora, um aroma, o tipo de luz) e mantenha-o sempre igual.']},
-   {g:'digital',t:'Organização e navegação',p:'No seu site, Instagram ou WhatsApp, o cliente encontra rápido o que procura (produtos, preços, horários, como comprar)?',
-    ex:['O cliente não encontra informações básicas e precisa perguntar tudo por mensagem.',
-        'As informações existem, mas estão espalhadas, desatualizadas ou difíceis de achar.',
-        'Dá para achar o essencial, mas a navegação não foi pensada com cuidado.',
-        'Tudo está organizado: destaques, links e catálogo levam o cliente aonde ele quer.',
-        'A navegação conduz o cliente sem esforço, do primeiro clique até a compra ou o agendamento, inclusive no celular.'],
-    r:['Abra os seus canais no celular como se fosse um cliente novo e tente descobrir preço, horário e como comprar. Corrija tudo o que levou mais de três toques: bio, destaques, links e mensagem automática.',
-       'Escolha o caminho mais comum do cliente (por exemplo: Instagram, depois WhatsApp, depois pedido) e deixe cada passo com um botão ou link direto.']},
-   {g:'digital',t:'Aparência e identidade visual',p:'Nos seus canais digitais, fotos, cores, posts e páginas têm a cara da sua marca?',
-    ex:['Cada post tem um estilo; fotos escuras ou de baixa qualidade, sem identidade.',
-        'Há algum padrão, mas ele se perde com frequência.',
-        'O visual é bonito, mas parecido com o de muitos concorrentes.',
-        'Fotos, cores e textos combinam entre si e lembram a sua marca.',
-        'Quem vê um post ou a sua página reconhece a marca antes de ler o nome.'],
-    r:['Defina 2 ou 3 cores, uma fonte e um estilo de foto, e use só isso nos próximos posts. Arquive ou substitua as imagens antigas que mais destoam.',
-       'Crie modelos simples para os tipos de post que você mais usa (produto, aviso, depoimento) e mantenha o mesmo padrão em todos os canais.']},
-   {g:'digital',t:'Sensações no digital',p:'Os seus canais digitais são agradáveis de usar: rápidos, leves, seguros e confortáveis de ler?',
-    ex:['Páginas lentas, links quebrados, excesso de informação ou pouca segurança para pagar.',
-        'Funciona, mas há incômodos frequentes: demora, poluição visual, textos difíceis de ler.',
-        'Nada incomoda, mas não há nenhum cuidado especial.',
-        'É rápido, limpo e fácil de ler; o cliente se sente seguro para comprar ou agendar.',
-        'Usar os seus canais é prazeroso; tom, imagens e detalhes passam a mesma sensação do seu negócio.'],
-    r:['Teste os seus canais no celular, com uma internet comum: corrija links quebrados, tire o excesso de texto e mostre com clareza as formas de pagamento seguras.',
-       'Escolha um detalhe que traga a sensação da sua marca para o digital (o tom das respostas, um vídeo do espaço, a trilha dos stories) e mantenha-o sempre.']}]},
- {id:'pro',nome:'Produto',cor:'#F6C760',
-  def:'O que você vende, seja um produto ou um serviço. É o motivo prático de o cliente procurar você.',
-  q:'Se tirássemos todo o resto, o que você vende ainda teria valor para o cliente?',
-  a:[
-   {t:'Entrega o que promete',p:'O seu produto ou serviço cumpre exatamente o que você promete ao cliente?',
-    ex:['Há reclamações frequentes; o cliente sente que recebeu menos do que esperava.',
-        'Na maioria das vezes cumpre, mas há falhas que se repetem.',
-        'Cumpre o prometido, sem surpresas, boas ou ruins.',
-        'Cumpre sempre, e o cliente percebe a qualidade.',
-        'Supera a promessa; os clientes elogiam a qualidade sem você pedir.'],
-    r:['Liste as três reclamações ou devoluções mais comuns e resolva a causa de cada uma antes de investir nas outras camadas: uma boa experiência não compensa um produto que falha.',
-       'Pergunte a cinco clientes recentes o que esperavam e o que receberam. Ajuste a promessa (no anúncio, na vitrine, no atendimento) para que ela seja sempre cumprida.']},
-   {t:'Importância para o cliente',p:'O que você vende resolve um problema real ou atende um desejo verdadeiro do seu cliente?',
-    ex:['Você não sabe bem por que as pessoas compram, ou vende algo que pouca gente procura.',
-        'Atende uma necessidade, mas de forma genérica, sem pensar em quem é o seu cliente.',
-        'Resolve o que o cliente precisa, do jeito esperado.',
-        'Foi pensado para o seu público e resolve bem o problema dele.',
-        'É exatamente o que o cliente procurava; ele sente que foi feito para ele.'],
-    r:['Pergunte aos seus melhores clientes: "por que você escolheu a gente?" e "o que faria você deixar de vir?". As respostas mostram o que realmente importa para eles.',
-       'Identifique o tipo de cliente que mais volta e ajuste o que você oferece (formatos, tamanhos, horários, pacotes) para atendê-lo melhor.']},
-   {t:'Diferencial',p:'Existe algo no que você vende que o torna diferente dos concorrentes?',
-    ex:['O cliente escolhe você só pelo preço ou pela localização.',
-        'Você acredita ter um diferencial, mas o cliente não percebe.',
-        'Há um diferencial, mas ele é fácil de copiar ou pouco comunicado.',
-        'O diferencial é claro e o cliente sabe explicar por que escolhe você.',
-        'O diferencial é o motivo de o cliente indicar você; é difícil achar algo igual.'],
-    r:['Complete a frase "só aqui você encontra…" com algo verdadeiro. Se não conseguir, escolha um caminho (atendimento, especialidade, estilo ou praticidade) e comece a construir esse diferencial.',
-       'Deixe o diferencial visível: fale dele no atendimento, mostre-o no espaço e nas redes, e garanta que toda a equipe saiba explicá-lo.']},
-   {t:'Melhoria contínua',p:'Você melhora o que vende a partir do que os clientes dizem?',
-    ex:['O produto é o mesmo há muito tempo e você não sabe o que os clientes acham.',
-        'Você ouve críticas às vezes, mas raramente muda algo.',
-        'Faz melhorias de vez em quando, sem método.',
-        'Ouve os clientes com regularidade e usa isso para melhorar.',
-        'Os clientes percebem as melhorias e sentem que foram ouvidos.'],
-    r:['Crie um jeito simples de ouvir o cliente: uma pergunta no fim do atendimento ou uma mensagem alguns dias depois da compra. Anote as respostas sempre no mesmo lugar.',
-       'Uma vez por mês, revise as opiniões recebidas, escolha uma melhoria e conte aos clientes que ela veio de uma sugestão deles.']}]},
- {id:'prc',nome:'Processos',cor:'#5CBED8',
-  def:'Como as coisas acontecem no seu negócio: agendar, esperar, pagar, receber, trocar. É onde nascem filas, esperas e dores de cabeça.',
-  q:'Em que momentos o seu cliente perde tempo, se confunde ou se irrita por causa de como as coisas funcionam?',
-  a:[
-   {t:'Facilidade',p:'Comprar, agendar ou ser atendido é simples, sem etapas desnecessárias?',
-    ex:['O cliente precisa repetir informações, preencher muita coisa ou esperar demais.',
-        'Funciona, mas tem etapas que só existem "porque sempre foi assim".',
-        'É razoavelmente simples, mas poderia ser mais rápido.',
-        'São poucas etapas, claras; o cliente resolve tudo sem esforço.',
-        'É tão fácil que o cliente comenta; cada etapa foi pensada para ele.'],
-    r:['Desenhe passo a passo o que o cliente faz para comprar ou ser atendido. Corte toda etapa que não ajuda o cliente: cadastros repetidos, formulários longos, esperas sem motivo.',
-       'Escolha a etapa com mais espera ou dúvida e teste uma versão mais simples por duas semanas.']},
-   {t:'Passagem entre canais',p:'O cliente começa num canal e continua em outro sem recomeçar do zero? (Ex.: Instagram, depois WhatsApp, depois a loja.)',
-    ex:['Cada canal funciona sozinho; o cliente precisa explicar tudo de novo a cada contato.',
-        'Alguns canais conversam, mas informações se perdem no caminho.',
-        'Funciona, mas depende de alguém lembrar de passar a informação adiante.',
-        'As informações acompanham o cliente entre os canais quase sempre.',
-        'Em qualquer canal, o cliente sente que fala com o mesmo negócio, que já o conhece.'],
-    r:['Liste os canais pelos quais os clientes falam com você e guarde o histórico de cada cliente num lugar só (uma planilha ou ferramenta simples) que toda a equipe consulte.',
-       'Deixe preços, prazos e horários iguais em todos os canais e combine quem dá continuidade a cada conversa.']},
-   {t:'Quando algo dá errado',p:'Quando acontece um erro, atraso ou reclamação, existe um jeito combinado de resolver?',
-    ex:['Não há nada combinado; cada problema é resolvido no improviso, ou não é resolvido.',
-        'Os problemas são resolvidos, mas com demora ou depois de muita insistência.',
-        'Há uma solução padrão, mas ela é fria e burocrática.',
-        'Todos sabem o que fazer e resolvem rápido e com cuidado.',
-        'O cliente sai do problema mais fiel do que entrou; a solução vira motivo de elogio.'],
-    r:['Liste os cinco problemas mais comuns (atraso, erro no pedido, defeito…) e combine, para cada um, quem resolve, em quanto tempo e o que oferecer ao cliente.',
-       'Dê autonomia para resolver na hora os problemas pequenos (até um valor ou gesto combinado) e acompanhe cada caso até o fim, com uma mensagem depois.']}]},
- {id:'pes',nome:'Pessoas',cor:'#EF6FBF',
-  def:'Quem atende e quem é atendido: você, sua equipe e seus clientes. É a camada que mais pode salvar ou estragar uma experiência.',
-  q:'O seu cliente se sente visto como pessoa ou tratado como mais um?',
-  a:[
-   {t:'Preparo da equipe',p:'Quem atende (você ou sua equipe) sabe por que cada etapa existe, e não só o que fazer?',
-    ex:['Não há preparo; cada um atende do seu jeito.',
-        'Há orientações sobre as tarefas, mas ninguém explica o porquê.',
-        'A equipe sabe o que fazer e entende um pouco o propósito.',
-        'A equipe entende como o cliente deve se sentir e participa das melhorias.',
-        'A equipe sente a experiência como sua e propõe melhorias por conta própria.'],
-    r:['Reúna a equipe por 30 minutos e explique como você quer que o cliente se sinta, e por quê. Escolham juntos uma etapa do atendimento para melhorar. Se você trabalha sozinho, escreva isso para si mesmo.',
-       'Crie um momento fixo (semanal ou mensal) para a equipe contar o que percebeu nos clientes e sugerir ajustes.']},
-   {t:'Liberdade para resolver',p:'Quem atende pode resolver problemas e adaptar o atendimento, dentro de regras claras?',
-    ex:['Tudo depende do dono; é preciso pedir permissão para qualquer coisa.',
-        'Há alguma liberdade, mas sem regras claras, o que gera insegurança.',
-        'A equipe resolve casos simples; o resto espera alguém decidir.',
-        'Há princípios claros, e a equipe resolve a maioria das situações na hora.',
-        'A equipe usa essa liberdade para surpreender o cliente, sempre dentro do jeito da marca.'],
-    r:['Escreva de 3 a 5 princípios simples de atendimento (por exemplo: "na dúvida, fique do lado do cliente") e defina até onde cada pessoa pode decidir sozinha.',
-       'Compartilhe com a equipe histórias reais de bons atendimentos, para mostrar como usar essa liberdade.']},
-   {t:'Clima interno',p:'O jeito como sua equipe é tratada combina com o jeito como você quer que o cliente seja tratado?',
-    ex:['O clima é tenso ou desmotivado, e isso aparece no atendimento.',
-        'O clima oscila; depende do dia e de quem está trabalhando.',
-        'O clima é bom, mas ninguém pensa nele como parte da experiência do cliente.',
-        'Há cuidado com a equipe, e isso aparece no atendimento.',
-        'A equipe vive internamente o mesmo cuidado que oferece aos clientes, e dá para sentir.'],
-    r:['Pergunte à equipe o que mais atrapalha o trabalho no dia a dia e resolva uma dessas coisas este mês. Cuidar de quem atende é cuidar de quem é atendido.',
-       'Pratique dentro de casa o que você promete ao cliente: reconhecimento, escuta e combinados claros.']},
-   {t:'Atendimento personalizado',p:'Você ou sua equipe reconhecem cada cliente e adaptam o atendimento a quem está do outro lado?',
-    ex:['Todos são atendidos igual; ninguém lembra de quem já veio.',
-        'Clientes frequentes às vezes são reconhecidos, mas nada fica registrado.',
-        'Os clientes conhecidos são chamados pelo nome, mas o atendimento é igual para todos.',
-        'Quem atende escuta, lembra preferências e adapta o atendimento.',
-        'O cliente se sente lembrado e especial; o atendimento parece feito sob medida.'],
-    r:['Comece a anotar o nome e uma preferência de cada cliente (numa planilha ou no próprio WhatsApp) e use essa informação no próximo contato.',
-       'No início de cada atendimento, faça uma pergunta aberta sobre o que o cliente precisa hoje e adapte a conversa à resposta.']}]},
- {id:'com',nome:'Comunicação',cor:'#7E52F2',
-  def:'Tudo o que o seu negócio diz, em qualquer canal: placas, redes sociais, site, mensagens, cardápios, recibos.',
-  q:'Que história o seu cliente vai contar para alguém depois de conhecer o seu negócio?',
-  a:[
-   {t:'Clareza',p:'O cliente entende o que esperar em cada etapa (preços, prazos, como funciona) sem precisar perguntar?',
-    ex:['O cliente vive perguntando preços, prazos e como as coisas funcionam.',
-        'Algumas informações existem, mas estão escondidas ou desatualizadas.',
-        'As informações principais estão disponíveis, mas não em todos os canais.',
-        'Preços, prazos e etapas estão claros e fáceis de achar.',
-        'O cliente sabe o que vai acontecer em cada momento e se sente seguro do começo ao fim.'],
-    r:['Liste as cinco perguntas que você mais recebe e coloque as respostas onde o cliente procura: na vitrine, no balcão, no perfil do Instagram, na mensagem automática do WhatsApp.',
-       'Avise o cliente sobre o próximo passo em cada etapa. Por exemplo: "seu pedido fica pronto em 2 dias; avisamos por mensagem".']},
-   {t:'Mesma voz em todos os canais',p:'O seu jeito de falar, suas cores e sua história são os mesmos no espaço físico, nas redes e nas mensagens?',
-    ex:['Cada canal parece de um negócio diferente.',
-        'Há alguma semelhança, mas o tom e o visual mudam bastante.',
-        'É parecido na maior parte, com algumas diferenças.',
-        'Tom, visual e mensagens combinam em todos os canais.',
-        'Qualquer contato com a sua marca é reconhecível na hora, em qualquer canal.'],
-    r:['Escreva numa página como a sua marca fala (palavras que usa e que evita, tom, cores) e revise com ela o perfil, as placas e as mensagens padrão.',
-       'Todo mês, revise um canal diferente e ajuste o que estiver fora do tom.']},
-   {t:'História da marca',p:'Existe uma história ou propósito que dá sentido ao seu negócio e aparece para o cliente?',
-    ex:['Não há uma história; o negócio se apresenta só pelo que vende.',
-        'Você tem uma história, mas ela não aparece para o cliente.',
-        'A história aparece em algum lugar (como o site), mas não no dia a dia.',
-        'A história aparece em vários momentos e o cliente a conhece.',
-        'O cliente conta a sua história para outras pessoas; ela é parte do motivo de indicar você.'],
-    r:['Escreva em três frases por que o seu negócio existe e o que você quer que as pessoas sintam. Escolha um lugar visível para contar essa história.',
-       'Leve a história para dentro da experiência: na embalagem, no cardápio, na conversa com o cliente.']},
-   {t:'Mensagens próximas',p:'Suas mensagens (WhatsApp, e-mail, redes) soam humanas e reconhecem quem está do outro lado?',
-    ex:['As mensagens são genéricas, automáticas ou frias.',
-        'Algumas são personalizadas, mas a maioria parece copiada e colada.',
-        'As mensagens são educadas, mas iguais para todos.',
-        'As mensagens usam o nome e o contexto de cada cliente.',
-        'Cada mensagem parece escrita para aquela pessoa; o cliente sente proximidade real.'],
-    r:['Revise as mensagens que você mais envia (boas-vindas, confirmação, pós-venda) e reescreva com um tom humano, usando o nome do cliente e algo do contexto dele.',
-       'Crie uma mensagem pós-atendimento que retome algo específico da conversa com o cliente.']}]}];
-const CAM_MSG=[
- [2.5,'Esta camada pode estar quebrando a experiência inteira. Comece por ela.'],
- [3.5,'Funciona, mas não marca. Há espaço para o cliente perceber mais cuidado.'],
- [4.5,'Bem cuidada. Mantenha a consistência e ajuste os detalhes.'],
- [9,'É um ponto forte. Use-a como referência para as outras camadas.']];
+ {
+  "id": "amb",
+  "nome": "Ambiente",
+  "cor": "#A9D27E",
+  "def": "O lugar onde o seu cliente vive a experiência. Ele tem duas partes: o espaço físico (loja, consultório, escritório, ateliê) e o espaço digital (site, Instagram, WhatsApp, loja virtual).",
+  "q": "O que os seus espaços dizem sobre o seu negócio antes de alguém falar qualquer coisa?",
+  "grupos": {
+   "fisico": {
+    "nome": "Ambiente físico",
+    "d": "Loja, consultório, escritório, ateliê: o lugar onde o cliente vai até você.",
+    "na": "Meu negócio não tem espaço físico para clientes"
+   },
+   "digital": {
+    "nome": "Ambiente digital",
+    "d": "Site, Instagram, WhatsApp, loja virtual: onde o cliente encontra e fala com você pela tela.",
+    "na": "Meu negócio não tem presença digital"
+   }
+  },
+  "a": [
+   {
+    "g": "fisico",
+    "t": "Organização e circulação",
+    "p": "No seu espaço físico, o cliente encontra o que procura e se movimenta com facilidade?",
+    "ex": [
+     "O cliente se perde, não encontra preços ou produtos e precisa perguntar tudo.",
+     "Algumas áreas são confusas; faltam placas, preços ou caminhos claros.",
+     "Dá para se orientar, mas o percurso não foi pensado com cuidado.",
+     "Tudo está sinalizado e organizado; o cliente circula sem esforço.",
+     "O percurso conduz o cliente, com acessibilidade e destaques nos lugares certos."
+    ],
+    "r": [
+     "Observe o caminho que seu cliente percorre durante a experiência de compra. Onde ele para? Existem obstáculos ou ele percorre seu espaço livremente? Certifique-se de que as informações básicas como preços e características dos produtos estejam bem distribuídas e sinalizadas.",
+     "Comece organizando os produtos por categoria. Isso ajudará o cliente a encontrar o que procura com mais facilidade. Uma boa estratégia para que o cliente percorra todo o espaço é localizar os produtos mais procurados em áreas onde o cliente geralmente não vai, aproveitando assim todo o espaço da loja."
+    ]
+   },
+   {
+    "g": "fisico",
+    "t": "Aparência e identidade visual",
+    "p": "No seu espaço, cores, materiais, decoração e iluminação contam a mesma história da sua marca?",
+    "ex": [
+     "Não há um estilo; cada coisa tem uma cara e o espaço parece improvisado.",
+     "Existe uma ideia de estilo, mas ela se perde em cartazes, móveis ou objetos.",
+     "O espaço é agradável, mas poderia ser de qualquer negócio do mesmo ramo.",
+     "Cores, materiais e decoração combinam entre si e lembram a sua marca.",
+     "O espaço é tão próprio que o cliente reconhece o seu negócio mesmo sem ver o nome."
+    ],
+    "r": [
+     "Se o seu espaço fosse uma pessoa, que características físicas ela teria? Escolha 3 ou 4 palavras que descrevam como você gostaria que fosse seu espaço e a partir disso, traduza nos materiais, objetos decorativos e no tipo de iluminação.",
+     "Escolha um elemento que torne o seu espaço reconhecível (uma cor, um material, um objeto marcante) e repita-o com consistência."
+    ]
+   },
+   {
+    "g": "fisico",
+    "t": "Sensações do ambiente",
+    "p": "No seu espaço, som, cheiro, luz, temperatura, limpeza e segurança deixam o cliente confortável?",
+    "ex": [
+     "Há incômodos claros: barulho, calor ou frio, cheiro ruim, sujeira ou insegurança.",
+     "O ambiente é aceitável, mas algum incômodo aparece com frequência.",
+     "Nada incomoda, mas nada foi pensado de propósito.",
+     "Luz, som, temperatura e cheiro foram escolhidos para deixar o cliente à vontade.",
+     "O ambiente dá vontade de ficar, e o cliente lembra da sensação depois."
+    ],
+    "r": [
+     "Observe o seu espaço por alguns minutos como se fosse o cliente. Faça isso em momentos diferentes do dia e repare o que pode gerar algum incômodo: Barulhos? Calor ou frio em excesso? Muita ou pouca luz? A partir dessas observações é possível melhorar e muito o conforto do cliente.",
+     "Explore os 5 sentidos para gerar uma experiência marcante. Um aroma particular ou uma trilha sonora personalizada são estratégias fáceis de aplicar no espaço e de custo baixo. Mantenha esses elementos sempre presentes, assim sempre que alguém escutar uma música ou sentir o aroma, o nome da sua marca pode ser lembrado."
+    ]
+   },
+   {
+    "g": "digital",
+    "t": "Organização e navegação",
+    "p": "No seu site, Instagram ou WhatsApp, o cliente encontra rápido o que procura (produtos, preços, horários, como comprar)?",
+    "ex": [
+     "O cliente não encontra informações básicas e precisa perguntar tudo por mensagem.",
+     "As informações existem, mas estão espalhadas, desatualizadas ou difíceis de achar.",
+     "Dá para achar o essencial, mas a navegação não foi pensada com cuidado.",
+     "Tudo está organizado: destaques, links e catálogo levam o cliente aonde ele quer.",
+     "A navegação conduz o cliente sem esforço, do primeiro clique até a compra ou o agendamento, inclusive no celular."
+    ],
+    "r": [
+     "Seja o cliente por um dia e explore todos os canais em que você atua. Busque produtos, tente descobrir preços e como realizar a compra. Se as ações levarem mais de 3 cliques para serem realizadas, busque revisar os processos.",
+     "Procure facilitar mais ainda a navegação do cliente nos seus canais: sinalizar o passo a passo de como comprar, por exemplo, e inserir links diretos para compra ou contato do seu negócio, podem ser estratégias eficazes."
+    ]
+   },
+   {
+    "g": "digital",
+    "t": "Aparência e identidade visual",
+    "p": "Nos seus canais digitais, fotos, cores, posts e páginas têm a cara da sua marca?",
+    "ex": [
+     "Cada post tem um estilo; fotos escuras ou de baixa qualidade, sem identidade.",
+     "Há algum padrão, mas ele se perde com frequência.",
+     "O visual é bonito, mas parecido com o de muitos concorrentes.",
+     "Fotos, cores e textos combinam entre si e lembram a sua marca.",
+     "Quem vê um post ou a sua página reconhece a marca antes de ler o nome."
+    ],
+    "r": [
+     "Se você não tem uma identidade visual (logotipo, cores) definida para sua marca, o primeiro passo é escolher cores e outros elementos visuais que definam a marca. Utilize-os de forma constante em todos os posts e páginas do seu negócio mantendo uma coerência e linguagem visual comum. Arquive fotos ou posts que destoam disso.",
+     "Crie modelos simples e replicáveis para tipos de postagens que você mais usa, por exemplo produtos novos, avisos, depoimentos de clientes. Mantenha este padrão para todos os canais."
+    ]
+   },
+   {
+    "g": "digital",
+    "t": "Sensações no digital",
+    "p": "Os seus canais digitais são agradáveis de usar: rápidos, leves, seguros e confortáveis de ler?",
+    "ex": [
+     "Páginas lentas, links quebrados, excesso de informação ou pouca segurança para pagar.",
+     "Funciona, mas há incômodos frequentes: demora, poluição visual, textos difíceis de ler.",
+     "Nada incomoda, mas não há nenhum cuidado especial.",
+     "É rápido, limpo e fácil de ler; o cliente se sente seguro para comprar ou agendar.",
+     "Usar os seus canais é prazeroso; tom, imagens e detalhes passam a mesma sensação do seu negócio."
+    ],
+    "r": [
+     "Teste os seus canais no celular, com uma internet comum: corrija links errados ou desatualizados, tire o excesso de texto e mostre com clareza as formas de pagamento seguras.",
+     "Escolha um detalhe que traga a sensação da sua marca para o digital (o tom das respostas, um vídeo do espaço, a trilha dos stories) e mantenha-o sempre."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pro",
+  "nome": "Produto",
+  "cor": "#F6C760",
+  "def": "O que você vende, seja um produto ou um serviço. É o motivo prático de o cliente procurar você.",
+  "q": "Se tirássemos todo o resto, o que você vende ainda teria valor para o cliente?",
+  "a": [
+   {
+    "t": "Entrega o que promete",
+    "p": "O seu produto ou serviço cumpre exatamente o que você promete ao cliente?",
+    "ex": [
+     "Há reclamações frequentes; o cliente sente que recebeu menos do que esperava.",
+     "Na maioria das vezes cumpre, mas há falhas que se repetem.",
+     "Cumpre o prometido, sem surpresas, boas ou ruins.",
+     "Cumpre sempre, e o cliente percebe a qualidade.",
+     "Supera a promessa; os clientes elogiam a qualidade sem você pedir."
+    ],
+    "r": [
+     "Liste as três reclamações ou devoluções mais comuns e resolva a causa de cada uma antes de investir nas outras camadas: uma boa experiência não compensa um produto que falha.",
+     "Pergunte a 5 clientes o que esperavam do produto. A partir das observações deles, revise seus anúncios, vitrine e atendimento referente ao produto para que a promessa feita seja sempre cumprida."
+    ]
+   },
+   {
+    "t": "Importância para o cliente",
+    "p": "O que você vende resolve um problema real ou atende um desejo verdadeiro do seu cliente?",
+    "ex": [
+     "Você não sabe bem por que as pessoas compram, ou vende algo que pouca gente procura.",
+     "Atende uma necessidade, mas de forma genérica, sem pensar em quem é o seu cliente.",
+     "Resolve o que o cliente precisa, do jeito esperado.",
+     "Foi pensado para o seu público e resolve bem o problema dele.",
+     "É exatamente o que o cliente procurava; ele sente que foi feito para ele."
+    ],
+    "r": [
+     "Pergunte aos seus melhores clientes: \"por que você escolheu a gente?\" e \"o que faria você deixar de vir?\". As respostas mostram o que realmente importa para eles.",
+     "Identifique o tipo de cliente que mais volta e ajuste o que você oferece (formatos, tamanhos, horários, pacotes) para atendê-lo melhor."
+    ]
+   },
+   {
+    "t": "Diferencial",
+    "p": "Existe algo no que você vende que o torna diferente dos concorrentes?",
+    "ex": [
+     "O cliente escolhe você só pelo preço ou pela localização.",
+     "Você acredita ter um diferencial, mas o cliente não percebe.",
+     "Há um diferencial, mas ele é fácil de copiar ou pouco comunicado.",
+     "O diferencial é claro e o cliente sabe explicar por que escolhe você.",
+     "O diferencial é o motivo de o cliente indicar você; é difícil achar algo igual."
+    ],
+    "r": [
+     "Faça um teste: \"só aqui você encontra...\". Se você ainda não tem um diferencial claro, escolha um: pode ser o atendimento, uma especialidade ou algum benefício mais funcional/prático. Após escolhido, trabalhe nele.",
+     "Não basta apenas ter um diferencial se você não souber comunicá-lo. Evidencie-o no atendimento, no seu espaço e nos seus canais digitais."
+    ]
+   },
+   {
+    "t": "Melhoria contínua",
+    "p": "Você melhora o que vende a partir do que os clientes dizem?",
+    "ex": [
+     "O produto é o mesmo há muito tempo e você não sabe o que os clientes acham.",
+     "Você ouve críticas às vezes, mas raramente muda algo.",
+     "Faz melhorias de vez em quando, sem método.",
+     "Ouve os clientes com regularidade e usa isso para melhorar.",
+     "Os clientes percebem as melhorias e sentem que foram ouvidos."
+    ],
+    "r": [
+     "Crie uma maneira de escutar o cliente, seja perguntando ao final do atendimento o que poderia ser melhorado ou enviando uma mensagem dias depois da compra.",
+     "Uma vez por mês, revise as opiniões recebidas, escolha uma melhoria e conte aos clientes que ela veio de uma sugestão deles."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prc",
+  "nome": "Processos",
+  "cor": "#5CBED8",
+  "def": "Como as coisas acontecem no seu negócio: agendar, esperar, pagar, receber, trocar. É onde nascem filas, esperas e dores de cabeça.",
+  "q": "Em que momentos o seu cliente perde tempo, se confunde ou se irrita por causa de como as coisas funcionam?",
+  "a": [
+   {
+    "t": "Facilidade",
+    "p": "Comprar, agendar ou ser atendido é simples, sem etapas desnecessárias?",
+    "ex": [
+     "O cliente precisa repetir informações, preencher muita coisa ou esperar demais.",
+     "Funciona, mas tem etapas que só existem \"porque sempre foi assim\".",
+     "É razoavelmente simples, mas poderia ser mais rápido.",
+     "São poucas etapas, claras; o cliente resolve tudo sem esforço.",
+     "É tão fácil que o cliente comenta; cada etapa foi pensada para ele."
+    ],
+    "r": [
+     "Refaça o passo a passo que seu cliente percorre ao comprar o seu produto ou contratar o seu serviço. Corte todas as etapas repetidas e que gerem alguma espera sem motivo.",
+     "Escolha uma etapa que você considere mais problemática no seu processo (agendar, pagar, receber o produto?) e teste um outro caminho por pelo menos duas semanas."
+    ]
+   },
+   {
+    "t": "Passagem entre canais",
+    "p": "O cliente começa num canal e continua em outro sem recomeçar do zero? (Ex.: Instagram, depois WhatsApp, depois a loja.)",
+    "ex": [
+     "Cada canal funciona sozinho; o cliente precisa explicar tudo de novo a cada contato.",
+     "Alguns canais conversam, mas informações se perdem no caminho.",
+     "Funciona, mas depende de alguém lembrar de passar a informação adiante.",
+     "As informações acompanham o cliente entre os canais quase sempre.",
+     "Em qualquer canal, o cliente sente que fala com o mesmo negócio, que já o conhece."
+    ],
+    "r": [
+     "Liste os canais pelos quais os clientes falam com você e guarde o histórico de cada cliente num lugar só (uma planilha ou ferramenta simples) que toda a equipe consulte. Assim quando um cliente voltar a entrar em contato com você, todos terão acesso ao histórico e saberão como direcionar o cliente da melhor forma.",
+     "Mantenha as informações (preços, prazos, horários) iguais em todos os canais e combine quem é responsável por cada parte do processo."
+    ]
+   },
+   {
+    "t": "Quando algo dá errado",
+    "p": "Quando acontece um erro, atraso ou reclamação, existe um jeito combinado de resolver?",
+    "ex": [
+     "Não há nada combinado; cada problema é resolvido no improviso, ou não é resolvido.",
+     "Os problemas são resolvidos, mas com demora ou depois de muita insistência.",
+     "Há uma solução padrão, mas ela é fria e burocrática.",
+     "Todos sabem o que fazer e resolvem rápido e com cuidado.",
+     "O cliente sai do problema mais fiel do que entrou; a solução vira motivo de elogio."
+    ],
+    "r": [
+     "Liste os cinco problemas mais comuns (atraso, erro no pedido, defeito...) e combine, para cada um, quem resolve, em quanto tempo e o que oferecer ao cliente.",
+     "Dê autonomia para resolver na hora os problemas pequenos (até um valor ou gesto combinado) e acompanhe cada caso até o fim, com uma mensagem depois."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pes",
+  "nome": "Pessoas",
+  "cor": "#EF6FBF",
+  "def": "Quem atende e quem é atendido: você, sua equipe e seus clientes. É a camada que mais pode salvar ou estragar uma experiência.",
+  "q": "O seu cliente se sente visto como pessoa ou tratado como mais um?",
+  "a": [
+   {
+    "t": "Preparo da equipe",
+    "p": "Quem atende (você ou sua equipe) sabe por que cada etapa existe, e não só o que fazer?",
+    "ex": [
+     "Não há preparo; cada um atende do seu jeito.",
+     "Há orientações sobre as tarefas, mas ninguém explica o porquê.",
+     "A equipe sabe o que fazer e entende um pouco o propósito.",
+     "A equipe entende como o cliente deve se sentir e participa das melhorias.",
+     "A equipe sente a experiência como sua e propõe melhorias por conta própria."
+    ],
+    "r": [
+     "Reúna a equipe por 30 minutos e explique como você quer que o cliente se sinta, e por quê. Escolham juntos uma etapa do atendimento para melhorar. Se você trabalha sozinho, escreva isso para si mesmo.",
+     "Crie um ritual (semanal ou mensal) para a equipe contar o que percebeu nos clientes e sugerir ajustes e melhorias no relacionamento com o cliente."
+    ]
+   },
+   {
+    "t": "Liberdade para resolver",
+    "p": "Quem atende pode resolver problemas e adaptar o atendimento, dentro de regras claras?",
+    "ex": [
+     "Tudo depende do dono; é preciso pedir permissão para qualquer coisa.",
+     "Há alguma liberdade, mas sem regras claras, o que gera insegurança.",
+     "A equipe resolve casos simples; o resto espera alguém decidir.",
+     "Há princípios claros, e a equipe resolve a maioria das situações na hora.",
+     "A equipe usa essa liberdade para surpreender o cliente, sempre dentro do jeito da marca."
+    ],
+    "r": [
+     "Liste 3 problemas comuns que acontecem no dia a dia no seu negócio e explique para a equipe quais seriam as soluções, mantendo um padrão no atendimento.",
+     "Compartilhe com a equipe histórias reais de bons atendimentos, para mostrar como usar essa liberdade e como adaptar a resolução de problemas."
+    ]
+   },
+   {
+    "t": "Clima interno",
+    "p": "O jeito como sua equipe é tratada combina com o jeito como você quer que o cliente seja tratado?",
+    "ex": [
+     "O clima é tenso ou desmotivado, e isso aparece no atendimento.",
+     "O clima oscila; depende do dia e de quem está trabalhando.",
+     "O clima é bom, mas ninguém pensa nele como parte da experiência do cliente.",
+     "Há cuidado com a equipe, e isso aparece no atendimento.",
+     "A equipe vive internamente o mesmo cuidado que oferece aos clientes, e dá para sentir."
+    ],
+    "r": [
+     "Pergunte à equipe o que mais atrapalha o trabalho no dia a dia e resolva uma dessas coisas este mês. Cuidar de quem atende é cuidar de quem é atendido.",
+     "Pratique dentro de casa o que você promete ao cliente: reconhecimento, escuta e combinados claros."
+    ]
+   },
+   {
+    "t": "Atendimento personalizado",
+    "p": "Você ou sua equipe reconhecem cada cliente e adaptam o atendimento a quem está do outro lado?",
+    "ex": [
+     "Todos são atendidos igual; ninguém lembra de quem já veio.",
+     "Clientes frequentes às vezes são reconhecidos, mas nada fica registrado.",
+     "Os clientes conhecidos são chamados pelo nome, mas o atendimento é igual para todos.",
+     "Quem atende escuta, lembra preferências e adapta o atendimento.",
+     "O cliente se sente lembrado e especial; o atendimento parece feito sob medida."
+    ],
+    "r": [
+     "Comece a anotar o nome e uma preferência de cada cliente (numa planilha ou no próprio WhatsApp) e use essa informação no próximo contato.",
+     "No início de cada atendimento, faça uma pergunta aberta sobre o que o cliente precisa hoje e adapte a conversa à resposta."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "com",
+  "nome": "Comunicação",
+  "cor": "#7E52F2",
+  "def": "Tudo o que o seu negócio diz, em qualquer canal: placas, redes sociais, site, mensagens, cardápios, recibos.",
+  "q": "Que história o seu cliente vai contar para alguém depois de conhecer o seu negócio?",
+  "a": [
+   {
+    "t": "Clareza",
+    "p": "O cliente entende o que esperar em cada etapa (preços, prazos, como funciona) sem precisar perguntar?",
+    "ex": [
+     "O cliente vive perguntando preços, prazos e como as coisas funcionam.",
+     "Algumas informações existem, mas estão escondidas ou desatualizadas.",
+     "As informações principais estão disponíveis, mas não em todos os canais.",
+     "Preços, prazos e etapas estão claros e fáceis de achar.",
+     "O cliente sabe o que vai acontecer em cada momento e se sente seguro do começo ao fim."
+    ],
+    "r": [
+     "Liste as 5 perguntas que você mais recebe e coloque as respostas onde o cliente procura: na vitrine, no balcão, no perfil do Instagram, na mensagem automática do WhatsApp.",
+     "Avise o cliente sobre o próximo passo em cada etapa. Por exemplo: \"seu pedido fica pronto em 2 dias; avisamos por mensagem\". Isso faz com que o cliente alinhe suas expectativas e saiba o que esperar a seguir."
+    ]
+   },
+   {
+    "t": "Mesma voz em todos os canais",
+    "p": "O seu jeito de falar, suas cores e sua história são os mesmos no espaço físico, nas redes e nas mensagens?",
+    "ex": [
+     "Cada canal parece de um negócio diferente.",
+     "Há alguma semelhança, mas o tom e o visual mudam bastante.",
+     "É parecido na maior parte, com algumas diferenças.",
+     "Tom, visual e mensagens combinam em todos os canais.",
+     "Qualquer contato com a sua marca é reconhecível na hora, em qualquer canal."
+    ],
+    "r": [
+     "Escreva numa página como a sua marca fala (palavras que usa e que evita, tom, cores) e revise seus canais digitais adotando o mesmo padrão visual e de linguagem.",
+     "Escreva numa página como a sua marca fala (palavras que usa e que evita, tom, cores) e revise seus canais digitais adotando o mesmo padrão visual e de linguagem."
+    ]
+   },
+   {
+    "t": "História da marca",
+    "p": "Existe uma história ou propósito que dá sentido ao seu negócio e aparece para o cliente?",
+    "ex": [
+     "Não há uma história; o negócio se apresenta só pelo que vende.",
+     "Você tem uma história, mas ela não aparece para o cliente.",
+     "A história aparece em algum lugar (como o site), mas não no dia a dia.",
+     "A história aparece em vários momentos e o cliente a conhece.",
+     "O cliente conta a sua história para outras pessoas; ela é parte do motivo de indicar você."
+    ],
+    "r": [
+     "Escreva em três frases por que o seu negócio existe e o que você quer entregar para as pessoas, ou seja, como quer contribuir para melhorar a vida delas. Escolha um lugar para contar essa história.",
+     "Leve a sua história para dentro da experiência: na embalagem, no cardápio, na conversa com o cliente."
+    ]
+   },
+   {
+    "t": "Mensagens próximas",
+    "p": "Suas mensagens (WhatsApp, e-mail, redes) soam humanas e reconhecem quem está do outro lado?",
+    "ex": [
+     "As mensagens são genéricas, automáticas ou frias.",
+     "Algumas são personalizadas, mas a maioria parece copiada e colada.",
+     "As mensagens são educadas, mas iguais para todos.",
+     "As mensagens usam o nome e o contexto de cada cliente.",
+     "Cada mensagem parece escrita para aquela pessoa; o cliente sente proximidade real."
+    ],
+    "r": [
+     "Revise as mensagens que você mais envia (boas-vindas, confirmação, pós-venda) e reescreva com um tom humano, usando o nome do cliente e algo do contexto dele.",
+     "Crie uma mensagem pós-atendimento que retome algo específico da conversa com o cliente, tornando o atendimento super personalizado."
+    ]
+   }
+  ]
+ }
+];
+const CAM_MSG=[[2.5,"Esta camada pode estar quebrando a experiência inteira. Comece por ela."],[3.5,"Funciona, mas não marca. Há espaço para o cliente perceber mais cuidado."],[4.5,"Bem cuidada. Mantenha a consistência e ajuste os detalhes."],[9,"É um ponto forte. Use-a como referência para as outras camadas."]];
 const FINAL_MSG=[
- 'A experiência ainda acontece por acaso. Pequenos ajustes nas camadas mais fracas já mudam muito a percepção dos seus clientes.',
- 'A experiência tem pontos frágeis que aparecem com frequência. Priorize os itens do plano de ação, um de cada vez.',
- 'A experiência funciona, mas ainda não é lembrada. O próximo passo é dar intenção aos detalhes.',
- 'A experiência é cuidada e os clientes percebem. Agora é ganhar consistência em todas as camadas.',
- 'A experiência é memorável. Continue ouvindo os clientes para manter esse nível.'];
+ "A experiência ainda acontece por acaso. Pequenos ajustes nas camadas mais fracas já mudam muito a percepção dos seus clientes.",
+ "A experiência tem pontos frágeis que aparecem com frequência. Priorize as oportunidades de \"Comece por aqui\", uma de cada vez.",
+ "A experiência funciona, mas ainda não é lembrada. O próximo passo é dar intenção aos detalhes.",
+ "A experiência é cuidada e os clientes percebem. Agora é ganhar consistência em todas as camadas.",
+ "A experiência é memorável. Continue ouvindo os clientes para manter esse nível."
+];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -640,7 +847,7 @@ function renderPlano(avgs,g,tot,TOTAL){
  const rec=(x,k)=>`<div class="rec" style="--c:${x.c.cor}"><span class="tg"></span><p class="t">${x.a.t} <small>· ${x.cn} · nota ${x.v}</small></p><p>${x.a.r[k]}</p></div>`;
  let h=`<p class="lead">${g?FINAL_MSG[lvOf(g).n-1]:''}${tot<TOTAL?` <b>Faltam ${TOTAL-tot} respostas para o resultado completo.</b>`:''}</p>`;
  h+=`<h3>Como está cada camada</h3><div class="camsum">${C.map((c,i)=>`<div style="--c:${c.cor}"><b>${c.nome} · ${fmt(avgs[i])}</b><span>${avgs[i]?camMsg(avgs[i]):'Ainda sem respostas.'}</span></div>`).join('')}</div>`;
- if(top.length)h+=`<h3>Seus pontos fortes</h3><p class="sub2">O que o seu negócio já faz bem: itens com nota 4 (Cuidada) ou 5 (Memorável).</p><div class="strong">${top.map(x=>`<span style="--c:${x.c.cor}">${x.a.t} <small>· ${x.cn} · ${x.v}</small></span>`).join('')}</div>`;
+ if(top.length)h+=`<h3>Seus pontos fortes</h3><p class="sub2">O que o seu negócio já faz bem: itens com nota 4 (Marcante) ou 5 (Memorável).</p><div class="strong">${top.map(x=>`<span style="--c:${x.c.cor}">${x.a.t} <small>· ${x.cn} · ${x.v}</small></span>`).join('')}</div>`;
  if(first.length)h+=`<h3>Comece por aqui</h3><p class="sub2">A oportunidade de melhoria mais importante em cada camada, de acordo com as suas respostas.</p>`+first.map(x=>rec(x,x.v<=2?0:1)).join('');
  else h+=`<h3>Sem pontos críticos</h3><p style="color:var(--soft)">Nenhum item ficou com nota 3 ou menos. Continue ouvindo os clientes para manter o nível.</p>`;
  const msg=`Olá! Fiz a autoavaliação da experiência do meu negócio${S.info.negocio?' '+S.info.negocio:''} e quero agendar o diagnóstico completo da Sinta.`;
