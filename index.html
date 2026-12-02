@@ -139,11 +139,12 @@ details.nt textarea{width:100%;margin-top:8px;resize:vertical}
 .asp.miss{outline:3px solid var(--pink);outline-offset:-3px}
 .rhead{margin:28px 0 8px;display:flex;flex-direction:column;gap:10px}.rhead .lead{color:var(--soft);font-size:18px;max-width:66ch}.rmeta{font-size:13px;font-weight:600;color:#A99BBE;margin-bottom:-8px}
 .expl{font-size:15.5px;line-height:1.5;color:#E6DDF2;border-top:1px solid #45345C;padding-top:14px}
-.rgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;margin:24px 0;align-items:start}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:24px 0}
+.res .rl,.res .rr{display:flex;flex-direction:column;gap:16px}
+@media(min-width:900px){.rgrid aside.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;padding:32px 40px}.rgrid .res .fig{height:400px}}
 .camsum.col{grid-template-columns:minmax(0,1fr)}
 .rgrid .plano{margin-top:0}
 #resBody h3:first-child{margin-top:0}
-@media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 /* resultado */
 aside.res{background:var(--plum);color:#FBF8F4;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
 aside .kick{font-family:Outfit,sans-serif;font-size:24px;line-height:1.15;font-weight:600;color:#FBF8F4;margin-top:4px;text-wrap:balance}
@@ -318,16 +319,20 @@ aside .kick{font-family:Outfit,sans-serif;font-size:24px;line-height:1.15;font-w
     <p class="ro" id="roNote2" hidden>Você está vendo a avaliação de um cliente, só para leitura.</p>
     <div class="rgrid">
       <aside class="res" aria-label="Resultado">
-        <p class="rmeta" id="resMeta"></p>
-        <p class="kick">A experiência do seu negócio&nbsp;é</p>
-        <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL"></p><p class="sub" id="rC"></p></div></div>
-        <p class="expl" id="resLead"></p>
-        <div class="fig"><svg id="alvo" role="img" aria-label="Gráfico em alvo das cinco camadas"></svg></div>
-        <p class="cap">Quanto mais perto do centro, melhor a experiência.</p>
-        <div class="bars" id="bars"></div>
-        <div id="alerts" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="rl">
+          <p class="rmeta" id="resMeta"></p>
+          <p class="kick">A experiência do seu negócio&nbsp;é</p>
+          <div class="big"><span class="n" id="rN">–</span><div><p class="lab" id="rL"></p><p class="sub" id="rC"></p></div></div>
+          <p class="expl" id="resLead"></p>
+          <div class="bars" id="bars"></div>
+          <div id="alerts" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+        <div class="rr">
+          <div class="fig"><svg id="alvo" role="img" aria-label="Gráfico em alvo das cinco camadas"></svg></div>
+          <p class="cap">Quanto mais perto do centro, melhor a experiência.</p>
+        </div>
       </aside>
-      <section class="plano"><h3 style="margin-top:0">Como está cada camada</h3><div class="camsum col" id="camsum"></div></section>
+      <section class="plano"><h3 style="margin-top:0">Como está cada camada</h3><div class="camsum" id="camsum"></div></section>
     </div>
     <section class="plano" id="resBody"></section>
   </section>
@@ -956,7 +961,7 @@ function renderResultado(){
  $('resBody').innerHTML=h;
  drawAlvo(avgs);
 }
-async function openResultado(){await flush();$('bNovaRes').hidden=!PUB;$('roNote2').hidden=!RO;$('bResp').textContent=RO?'← Ver as respostas':'← Voltar às respostas';page('pResultado');renderResultado()}
+async function openResultado(){await flush();$('bNovaRes').hidden=true;$('roNote2').hidden=!RO;$('bResp').textContent=RO?'← Ver as respostas':'← Voltar às respostas';page('pResultado');renderResultado()}
 $('bVer').onclick=()=>{const falta=totalOf(S)-doneOf(S);
  if(falta){const miss=[...document.querySelectorAll('#camadas .asp:not(.na)')].find(el=>!el.querySelector('.opt.on'));
   toast(`${falta>1?'Faltam':'Falta'} ${falta} ${falta>1?'respostas':'resposta'}`);if(miss){miss.scrollIntoView({behavior:'smooth',block:'center'});miss.classList.add('miss');setTimeout(()=>miss.classList.remove('miss'),2500)}return}
